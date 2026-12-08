@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CryptoWarm — Мир финансов в одном месте</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05030a;--pur:#8b3dff;--pur2:#b784ff;--up:#3ddc97;--down:#ff5c7a;--txt:#fff;--mut:rgba(255,255,255,.68);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60% 50% at 20% 10%,rgba(139,61,255,.22),transparent 70%),radial-gradient(50% 45% at 85% 90%,rgba(110,40,220,.18),transparent 70%)}
+/* вход на сайт: страница съезжает вниз и проясняется */
+.page{animation:enter 1.2s cubic-bezier(.22,.8,.2,1) both}
+@keyframes enter{0%{transform:translateY(-9vh);opacity:0;filter:blur(10px)}55%{opacity:1;filter:blur(5px)}100%{transform:none;opacity:1;filter:blur(0)}}
+/* блок: фиолетовые края, к центру чёрный */
+.glass{background:radial-gradient(115% 115% at 50% 50%,#020104 34%,rgba(139,61,255,.62) 100%);border:1px solid rgba(160,95,255,.5);border-radius:30px;box-shadow:0 0 44px rgba(139,61,255,.2),inset 0 0 40px rgba(139,61,255,.1)}
+/* страница 1 */
+.hero{position:relative;min-height:100vh;padding:5vh 24px 7vh;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform,opacity;transform-origin:50% 0}
+.logo{margin:0;font:900 clamp(40px,7vw,84px)/1 "Montserrat",system-ui,sans-serif;letter-spacing:-.02em}
+.logo .c{color:var(--pur);text-shadow:0 0 28px rgba(139,61,255,.55)}
+.logo .w{color:#000;-webkit-text-stroke:1.5px var(--pur);text-shadow:0 0 26px rgba(139,61,255,.45)}
+.slogan{margin:10px 0 3vh;color:var(--mut);font-size:clamp(15px,1.6vw,19px)}
+.row{width:100%;max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center;flex:1}
+.card{padding:30px 30px;text-align:left}
+.card h2{margin:0 0 14px;font-size:clamp(18px,1.9vw,24px);line-height:1.3}
+.card p{margin:0;color:#f4edff}
+.card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:9px}
+.card li{padding-left:18px;position:relative;color:#f4edff}
+.card li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--pur);box-shadow:0 0 10px var(--pur)}
+.card li b{color:#fff;font-weight:600}
+.mid canvas{display:block;width:100%;height:clamp(200px,30vh,300px);border-radius:26px}
+.mid .under{margin-top:22px;padding:0 6px}
+.mid .under h3{margin:0 0 8px;font-size:clamp(18px,1.9vw,23px)}
+.mid .under p{margin:0;color:#f4edff;font-size:15px}
+.cue{margin-top:3vh;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue i{width:22px;height:34px;border:1.5px solid rgba(183,132,255,.7);border-radius:14px;position:relative}
+.cue i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--pur2);animation:wheel 2.2s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* страница 2 накладывается сверху */
+.market{position:relative;z-index:2;min-height:100vh;padding:56px 24px 60px;background:linear-gradient(#08040f,#05030a 30%);border-radius:40px 40px 0 0;border-top:1px solid rgba(139,61,255,.55);box-shadow:0 -30px 80px rgba(139,61,255,.28)}
+.wrap{max-width:1180px;margin:0 auto;display:grid;gap:24px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.head h2{margin:0;font-size:clamp(24px,3vw,34px)}
+.head h2 small{display:block;font-size:14px;font-weight:400;color:var(--mut);margin-top:2px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px}
+.tabs{display:flex;padding:4px;gap:4px;border-radius:999px;background:rgba(139,61,255,.14);border:1px solid rgba(139,61,255,.35)}
+button,input,select{font:inherit;color:inherit}
+.tab,.rng button{border:0;background:transparent;padding:8px 18px;border-radius:999px;cursor:pointer;color:var(--mut);transition:background .35s,color .35s}
+.tab.on,.rng button.on{background:var(--pur);color:#fff}
+.tab:hover:not(.on),.rng button:hover:not(.on){color:#fff}
+.search{background:rgba(139,61,255,.1);border:1px solid rgba(139,61,255,.35);border-radius:999px;padding:9px 18px;min-width:200px;outline:none;transition:border-color .3s,box-shadow .3s}
+.search:focus{border-color:var(--pur2);box-shadow:0 0 0 3px rgba(139,61,255,.25)}
+:focus-visible{outline:2px solid var(--pur2);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.stat{padding:20px 24px}
+.stat span{color:var(--mut);font-size:14px}
+.stat b{display:block;font-size:24px;margin-top:2px;font-variant-numeric:tabular-nums}
+.table{padding:10px 14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th{font-weight:500;color:var(--mut);font-size:13px;text-align:right;padding:12px 12px;cursor:pointer;user-select:none;white-space:nowrap}
+th:nth-child(-n+3){text-align:left}
+th.on{color:var(--pur2)}
+td{padding:14px 12px;text-align:right;border-top:1px solid rgba(139,61,255,.18);font-variant-numeric:tabular-nums;white-space:nowrap}
+td:nth-child(-n+3){text-align:left}
+tbody tr{cursor:pointer;transition:background .3s}
+tbody tr:hover{background:rgba(139,61,255,.14)}
+.star{background:none;border:0;cursor:pointer;font-size:18px;color:rgba(255,255,255,.3);transition:color .3s,transform .3s}
+.star.on{color:#ffd166;transform:scale(1.15)}
+.nm{display:flex;align-items:center;gap:12px}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;color:#000}
+.nm small{color:var(--mut);margin-left:6px}
+.up{color:var(--up)}.dn{color:var(--down)}
+.fl-up{animation:fu 1.2s ease-out}.fl-dn{animation:fd 1.2s ease-out}
+@keyframes fu{from{background:rgba(61,220,151,.28)}to{background:transparent}}
+@keyframes fd{from{background:rgba(255,92,122,.28)}to{background:transparent}}
+.empty{padding:36px;text-align:center;color:var(--mut)}
+.conv{padding:28px;display:grid;gap:16px}
+.conv h3{margin:0;font-size:20px}
+.cr{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;gap:12px}
+.conv input,.conv select{background:rgba(139,61,255,.1);border:1px solid rgba(139,61,255,.35);border-radius:16px;padding:12px 14px;width:100%;outline:none}
+.conv select option{background:#12081f}
+.res{font-size:clamp(20px,3vw,30px);font-weight:700;color:var(--pur2);font-variant-numeric:tabular-nums}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:18px}
+/* окно монеты */
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(2,1,5,.7);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.ov.show{opacity:1;visibility:visible}
+.modal{width:min(760px,100%);padding:28px;transform:translateY(24px) scale(.97);transition:transform .5s cubic-bezier(.22,.8,.2,1)}
+.ov.show .modal{transform:none}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.mh h3{margin:0;font-size:22px}
+.mp{font-size:clamp(26px,4vw,36px);font-weight:700;font-variant-numeric:tabular-nums}
+.x{border:1px solid rgba(139,61,255,.5);background:transparent;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;transition:background .3s}
+.x:hover{background:rgba(139,61,255,.3)}
+#big{width:100%;height:260px;display:block;margin:16px 0 10px}
+.rng{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(139,61,255,.14);border:1px solid rgba(139,61,255,.35)}
+.rng button{padding:6px 16px}
+.mi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:16px}
+.mi div{padding:12px 16px;border-radius:20px;background:rgba(139,61,255,.12)}
+.mi span{font-size:12px;color:var(--mut)}.mi b{display:block}
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.hero{padding-top:max(5vh,76px)}#btc{z-index:3}#lab{z-index:4}#news{z-index:5}
+.nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(8,4,16,.8);backdrop-filter:blur(10px);border:1px solid rgba(160,95,255,.45)}
+.nav button{border:0;background:transparent;padding:7px 15px;border-radius:999px;cursor:pointer;color:var(--mut);font-size:14px;transition:background .35s,color .35s}.nav button.on{background:var(--pur);color:#fff}
+.wide{max-width:1320px}
+.cur{padding:20px 26px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}.cur b{font-size:18px}.cur p{margin:2px 0 0;color:#f4edff;font-size:14px;max-width:560px}
+.term{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.chart{padding:18px;position:relative}.tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-bottom:8px}.tools .rng{flex-wrap:wrap;border-radius:20px}
+#bt{width:100%;height:560px;display:block;touch-action:pan-y;cursor:crosshair}
+.tip{position:absolute;left:28px;top:72px;font-size:12px;line-height:1.5;padding:8px 12px;border-radius:14px;background:rgba(8,4,16,.88);border:1px solid rgba(160,95,255,.45);pointer-events:none;opacity:0;transition:opacity .25s;font-variant-numeric:tabular-nums}.tip.on{opacity:1}
+.side{display:grid;gap:16px}.pc{padding:20px 22px}.pc small{color:#f4edff;font-size:12.5px}
+.bp{font-size:32px;font-weight:700;font-variant-numeric:tabular-nums;margin:2px 0}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 div{padding:10px 12px;border-radius:16px;background:rgba(139,61,255,.16)}.g2 span{display:block;font-size:11px;color:var(--mut)}.g2 b{font-size:14px;font-variant-numeric:tabular-nums}
+.bs{display:flex;padding:4px;border-radius:999px;background:rgba(139,61,255,.18);margin-bottom:6px}.bs button{flex:1;border:0;background:transparent;padding:9px;border-radius:999px;cursor:pointer;color:var(--mut);transition:background .35s,color .35s}.bs button.on{background:var(--up);color:#04120b}.bs button.sl.on{background:var(--down);color:#fff}
+.pc label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+.pc select,.pc input{background:rgba(139,61,255,.1);border:1px solid rgba(139,61,255,.35);border-radius:14px;padding:10px 12px;width:100%;outline:none}.pc option{background:#12081f}
+.qty{display:flex;gap:6px}.qty button{width:42px;border-radius:14px;border:1px solid rgba(139,61,255,.4);background:rgba(139,61,255,.14);cursor:pointer;font-size:18px;transition:background .3s}.qty button:hover{background:rgba(139,61,255,.35)}.qty input{text-align:center}
+.go{width:100%;margin-top:12px;border:0;border-radius:16px;padding:13px;font-weight:600;cursor:pointer;background:linear-gradient(135deg,#8b3dff,#5b21b6);color:#fff;transition:transform .3s,box-shadow .3s}.go:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(139,61,255,.45)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:4px;background:rgba(139,61,255,.22);overflow:hidden}.bar i{display:block;height:100%;width:20%;background:linear-gradient(90deg,#8b3dff,#ffd166);transition:width .6s}
+#dr button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:9px 12px;margin-top:8px;border-radius:14px;border:1px solid rgba(139,61,255,.32);background:rgba(139,61,255,.1);cursor:pointer;font-size:12.5px;color:inherit;transition:background .3s}#dr button:hover{background:rgba(139,61,255,.3)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,30px);z-index:60;padding:12px 22px;border-radius:999px;opacity:0;visibility:hidden;transition:opacity .4s,transform .5s,visibility .4s}.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.nc{padding:24px;cursor:pointer;transition:transform .45s cubic-bezier(.22,.8,.2,1)}.nc:hover{transform:translateY(-4px)}.nc.f{grid-column:1/-1}
+.nt{display:flex;justify-content:space-between;font-size:12.5px;color:var(--pur2);margin-bottom:8px}.nc h3{margin:0 0 8px;font-size:18px;line-height:1.35}.nc.f h3{font-size:clamp(22px,2.6vw,30px)}.nc p{margin:0;color:#f4edff;font-size:14.5px}
+.nc .mo{max-height:0;overflow:hidden;opacity:0;transition:max-height .6s ease,opacity .5s,margin .5s}.nc.open .mo{max-height:220px;opacity:1;margin-top:10px}.nc.nw{animation:fp 1.8s ease-out}@keyframes fp{from{background-color:rgba(139,61,255,.5)}to{background-color:transparent}}
+@media (max-width:1100px){.term{grid-template-columns:1fr}}@media (max-width:699px){#bt{height:440px}.nav button{padding:7px 7px;font-size:12px}}
+
+.logo{position:relative;display:inline-block}
+.logo::before,.logo::after{content:"";position:absolute;left:50%;top:50%;z-index:-1;pointer-events:none;border-radius:50%;will-change:transform,opacity}
+.logo::before{width:140%;height:240%;background:radial-gradient(closest-side,rgba(139,61,255,.6),rgba(139,61,255,.18) 60%,transparent 100%);filter:blur(24px);animation:glowA 6s ease-in-out infinite}
+.logo::after{width:110%;height:170%;background:radial-gradient(closest-side,rgba(183,132,255,.45),rgba(183,132,255,.12) 60%,transparent 100%);filter:blur(30px);animation:glowB 8s ease-in-out infinite}
+@keyframes glowA{0%,100%{opacity:.5;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
+@keyframes glowB{0%,100%{opacity:1;transform:translate(-50%,-50%) translateX(-6%) scale(1.05)}50%{opacity:.45;transform:translate(-50%,-50%) translateX(6%) scale(.88)}}
+@keyframes drop{from{opacity:0;transform:translateY(-48px);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.logo,.slogan,.row>.card,.mid canvas,.mid .under h3,.mid .under p,.cue{animation:drop .8s cubic-bezier(.22,.8,.2,1) both;animation-delay:calc(var(--i,0)*.1s + .15s)}
+.logo{--i:0}.slogan{--i:1}.row>.card:first-child{--i:2}.mid canvas{--i:3}.mid .under h3{--i:4}.mid .under p{--i:5}.row>.card:last-child{--i:6}.cue{--i:7}
+.tabs.lang{position:fixed;top:12px;right:14px;z-index:41;background:rgba(8,4,16,.8);backdrop-filter:blur(10px);border-color:rgba(160,95,255,.45)}.lang .tab{padding:6px 12px;font-size:13px}
+.fl{border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.28);vertical-align:-3px;margin-right:6px;flex:none}.nm .fl{margin:0;width:32px;height:21px}
+.sw{position:relative}.sw .sf{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none;display:flex}.sw select{padding-left:46px}.sf .dot{width:22px;height:22px;font-size:8px}.sf .fl{margin:0}
+.op{background:none;border:0;cursor:pointer;color:var(--pur2);font-size:15px;transition:transform .3s}.op:hover{transform:translate(2px,-2px)}
+.asel{padding:22px 26px;display:grid;gap:14px}.asel b{font-size:18px}.asel p{margin:2px 0 0;color:#f4edff;font-size:14px}.asel small{color:var(--mut);font-size:12.5px;display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(139,61,255,.4);background:rgba(139,61,255,.12);padding:6px 14px 6px 8px;border-radius:999px;cursor:pointer;transition:background .35s,border-color .35s,transform .3s}
+.chip:hover{background:rgba(139,61,255,.3);transform:translateY(-2px)}.chip.on{background:var(--pur);border-color:var(--pur2)}.chip .dot{width:22px;height:22px;font-size:8px}.chip .fl{margin:0;width:22px;height:15px}
+@media (max-width:699px){.tabs.lang{top:58px;right:12px}}
+
+.glass{transition:scale .5s cubic-bezier(.22,.8,.2,1),box-shadow .5s,opacity 1s ease,transform .6s cubic-bezier(.22,.8,.2,1)}
+.glass:hover{scale:1.035;box-shadow:0 0 54px 6px rgba(139,61,255,.5),0 0 120px rgba(183,132,255,.28),inset 0 0 40px rgba(139,61,255,.12)}
+.cur:hover,.asel:hover,.conv:hover,.cmpb:hover,.pb:hover,.table:hover,.chart:hover,.nc.f:hover{scale:1.012}.stat:hover{scale:1.04}.modal:hover{scale:1}
+.under{transition:scale .5s cubic-bezier(.22,.8,.2,1),filter .5s}.under:hover{scale:1.04;filter:drop-shadow(0 0 18px rgba(139,61,255,.6))}
+tbody tr:hover{box-shadow:inset 0 0 32px rgba(139,61,255,.35)}
+.chip:hover,.tab:hover,.rng button:hover{box-shadow:0 0 18px rgba(139,61,255,.6)}
+.teal{background:linear-gradient(#041014,#02080a 35%);border-top-color:rgba(34,211,238,.6);box-shadow:0 -30px 80px rgba(0,229,212,.25)}
+.teal .glass{background:radial-gradient(115% 115% at 50% 50%,#02080a 36%,rgba(0,229,212,.34) 100%);border-color:rgba(34,211,238,.45);box-shadow:0 0 40px rgba(0,229,212,.12),inset 0 0 36px rgba(0,229,212,.08)}
+.teal .glass:hover{box-shadow:0 0 60px 6px rgba(0,229,212,.5),0 0 130px rgba(92,246,235,.25)}
+.teal .tabs,.teal .rng{background:rgba(0,229,212,.1);border-color:rgba(34,211,238,.4)}
+.teal .tab.on,.teal .rng button.on{background:#00b8aa;color:#00110f}
+.teal .chip{border-color:rgba(34,211,238,.4);background:rgba(0,229,212,.08)}.teal .chip:hover,.teal .tab:hover,.teal .rng button:hover{background:rgba(0,229,212,.25);box-shadow:0 0 20px rgba(0,229,212,.55)}.teal .chip.on{background:#00b8aa;border-color:#5cf6eb;color:#00110f}
+.teal .up{color:#2ef2c3}.teal .dn{color:#ff7a8a}.teal .head h2 small{color:#9ff7ef}
+.cmpb,.pb{padding:24px 26px;display:grid;gap:14px}.cmpb b,.pb b{font-size:18px}.cmpb p,.pb p{margin:0;color:#e6fffd;font-size:14px}
+#cmp{width:100%;height:320px;display:block;cursor:crosshair;touch-action:pan-y}
+.leg{display:flex;flex-wrap:wrap;gap:10px 22px}.lg{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-variant-numeric:tabular-nums}.lg i{width:14px;height:4px;border-radius:2px}
+.lab2{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:start}
+.heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));grid-auto-flow:dense;gap:10px}
+.tile{border:1px solid;border-radius:20px;padding:12px 14px;display:grid;gap:2px;animation:tp 3s ease-in-out infinite;transition:scale .4s;position:relative}
+.tile.big{grid-column:span 2;padding:16px 18px}.tile b{font-size:16px}.tile.big b{font-size:20px}.tile .tc{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.tile.big .tc{font-size:20px}.tile small{color:rgba(255,255,255,.75);font-size:11.5px}.tile .fl,.tile .dot{margin:0 0 4px}
+.tile:hover{scale:1.07;z-index:2}@keyframes tp{0%,100%{filter:brightness(1)}50%{filter:brightness(1.3)}}
+.vg{display:grid;gap:8px}.vg span{font-size:13px;color:rgba(255,255,255,.75)}.vg b{font-size:20px;display:block}
+.gg{height:8px;border-radius:5px;background:linear-gradient(90deg,#00e5d4,#22d3ee 50%,#ff7a8a);position:relative;overflow:hidden}.gg i{position:absolute;right:0;top:0;bottom:0;width:60%;background:#031014;transition:width .9s cubic-bezier(.22,.8,.2,1)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.g3 div{padding:10px 12px;border-radius:16px;background:rgba(0,229,212,.1)}.g3 span{display:block;font-size:11px;color:rgba(255,255,255,.75)}.g3 b{font-size:13.5px;font-variant-numeric:tabular-nums}
+.lad{position:relative;height:270px;margin:14px 6px 8px 8px;border-left:2px solid rgba(34,211,238,.5)}
+.li{position:absolute;left:0;right:0;transform:translateY(50%);display:flex;justify-content:space-between;gap:10px;padding-left:12px;font-size:12.5px;border-bottom:1px dashed rgba(34,211,238,.3);transition:bottom .9s cubic-bezier(.22,.8,.2,1)}
+.li b{font-variant-numeric:tabular-nums}.li.now{color:#5cf6eb;border-bottom:1px solid #5cf6eb;font-weight:700;text-shadow:0 0 12px rgba(92,246,235,.7)}.li.hi,.li.r1{color:#ff9aa6}.li.lo,.li.s1{color:#7cf3df}
+.radar{display:grid;grid-template-columns:minmax(260px,.8fr) 1.2fr;gap:20px;align-items:center}#rad{width:100%;height:320px;display:block}
+.mx{overflow-x:auto}.mx table{border-collapse:separate;border-spacing:3px;font-size:11.5px;font-variant-numeric:tabular-nums;width:100%}.mx th{font-weight:500;color:rgba(255,255,255,.85);text-align:center;padding:2px 4px;white-space:nowrap}.mx td{text-align:center;padding:7px 4px;border-radius:9px;min-width:50px;transition:background .6s}.mx .fl{margin:0 4px 0 0}
+@media (max-width:1000px){.lab2,.radar{grid-template-columns:1fr}}
+@media (min-width:900px) and (min-height:640px){.hero,.stk{position:sticky;top:var(--top,0px)}}
+@media (max-width:1000px){.card{padding:20px 18px}.card h2{font-size:16px}.card p,.card li{font-size:13px}.row{gap:14px}.mid .under p{font-size:13px}.mid .under h3{font-size:16px}}
+@media (max-width:699px){.row{grid-template-columns:1fr}.mid{order:-1}.card p,.card li{font-size:15px}.card h2{font-size:18px}.hero{padding-top:104px}.cr{grid-template-columns:1fr}.market{border-radius:30px 30px 0 0}}
+@media (max-width:640px){.card{padding:24px 22px}.hc{display:none}.search{flex:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+#bulb{position:fixed;left:0;top:0;width:0;height:0;z-index:30;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;will-change:transform}
+#bulb.on{opacity:1}
+#bulb i{position:absolute;left:-310px;top:-310px;width:620px;height:620px;border-radius:50%;filter:blur(18px);will-change:opacity}
+#bulb .bp{background:radial-gradient(closest-side,rgba(139,61,255,.3),rgba(183,132,255,.14) 40%,rgba(139,61,255,.05) 68%,transparent 100%)}
+#bulb .bt{opacity:0;background:radial-gradient(closest-side,rgba(0,229,212,.26),rgba(92,246,235,.12) 40%,rgba(0,229,212,.04) 68%,transparent 100%)}
+@media (hover:none) and (pointer:coarse){#bulb{display:none}}
+@media (prefers-reduced-motion:reduce){#bulb{display:none}}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="hero" id="hero">
+  <h1 class="logo"><span class="c">Crypto</span><span class="w">Warm</span></h1>
+  <p class="slogan">Мир финансов в одном месте</p>
+  <div class="row">
+    <div class="card glass">
+      <h2>Контролируйте финансовые рынки в одном месте</h2>
+      <p>Следите за изменениями курсов криптовалют и мировых денежных валют в режиме реального времени. Анализируйте динамику, отслеживайте колебания и будьте в курсе важных изменений рынка.</p>
+    </div>
+    <div class="mid">
+      <canvas id="heroChart" aria-label="Растущий график"></canvas>
+      <div class="under">
+        <h3>Следите за движением рынка</h3>
+        <p>Наблюдайте за изменениями стоимости криптовалют и мировых валют. Изучайте динамику курсов, сравнивайте показатели и отслеживайте рыночные тенденции в удобном формате. Вся необходимая информация — на одном экране.</p>
+      </div>
+    </div>
+    <div class="card glass">
+      <h2>Всё необходимое для удобного анализа</h2>
+      <ul>
+        <li><b>Удобно</b> — понятный и простой интерфейс.</li>
+        <li><b>Мобильно</b> — доступ к рынку с любого устройства.</li>
+        <li><b>Компактно</b> — вся важная информация в одном месте.</li>
+        <li><b>Быстро</b> — оперативное отображение изменений курсов.</li>
+        <li><b>Надёжно</b> — стабильная работа и актуальные данные.</li>
+        <li><b>Современно</b> — наглядные графики и динамика валют.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cue"><i></i>Листайте вниз</div>
+</section>
+
+<section class="market stk" id="market">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Рынок сейчас<small>Цены обновляются каждые полторы секунды</small></h2>
+      <div class="ctrl">
+        <div class="tabs" role="tablist">
+          <button class="tab on" data-t="crypto" role="tab">Криптовалюты</button>
+          <button class="tab" data-t="fiat" role="tab">Валюты</button>
+          <button class="tab" data-t="fav" role="tab">Избранное</button>
+        </div>
+        <input class="search" id="q" type="search" placeholder="Поиск по названию" aria-label="Поиск">
+      </div>
+    </div>
+    <div class="stats rv">
+      <div class="stat glass"><span>Капитализация рынка</span><b id="sCap">—</b></div>
+      <div class="stat glass"><span>Лидер роста</span><b id="sTop">—</b></div>
+      <div class="stat glass"><span>Лидер падения</span><b id="sLow">—</b></div>
+    </div>
+    <div class="table glass rv">
+      <table>
+        <thead><tr><th></th><th>#</th><th data-k="n">Название</th><th data-k="p">Цена</th><th data-k="c">24ч</th><th class="hc" data-k="m">Капитализация</th><th class="hc">7 дней</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>Ничего не найдено. Измените запрос или откройте другую вкладку.</div>
+    </div>
+    <div class="conv glass rv">
+      <h3>Конвертер</h3>
+      <div class="cr">
+        <input id="cA" type="number" min="0" value="1" aria-label="Сумма">
+        <div class="sw"><span class="sf" id="fF"></span><select id="cF" aria-label="Из"></select></div>
+        <div class="sw"><span class="sf" id="fT"></span><select id="cT" aria-label="В"></select></div>
+      </div>
+      <div class="res" id="cR">—</div>
+    </div>
+    <footer>CryptoWarm · демонстрационные данные, не являются инвестиционной рекомендацией</footer>
+  </div>
+</section>
+
+<section class='market stk' id='btc'><div class='wrap wide'>
+<div class='head rv'><h2>Активы<small>Терминал в реальном времени, свечи обновляются на лету</small></h2></div>
+<div class='asel glass rv'><div><b>Выбор актива</b><p>Выбери криптовалюту или денежную валюту: график, индикаторы и просадки пересчитаются под выбранный актив.</p></div><div><small>Криптовалюты</small><div class='chips' id='chC'></div></div><div><small>Денежные валюты</small><div class='chips' id='chF'></div></div></div>
+<div class='cur glass rv'><div><b>Валюта графика</b><p>Выбери, в какой валюте измерять цену. График и показатели справа пересчитаются сразу.</p></div><div class='rng' id='curs'></div></div>
+<div class='term rv'><div class='glass chart'><div class='tools'><div class='tabs' id='vt'><button class='tab on' data-v='c'>Свечи</button><button class='tab' data-v='l'>Линия</button></div><div class='rng' id='tf'></div></div><canvas id='bt'></canvas><div class='tip' id='tip'></div></div>
+<aside class='side'>
+<div class='pc glass'><small id='bT'></small><div class='bp' id='bP'>—</div><div id='bC'></div><div class='g2' style='margin-top:12px'><div><span>Максимум 24ч</span><b id='bH'>—</b></div><div><span>Минимум 24ч</span><b id='bL'>—</b></div><div><span>Объём 24ч</span><b id='bV'>—</b></div><div><span>Капитализация</span><b id='bM'>—</b></div></div></div>
+<div class='pc glass'><small>Аналитика периода</small><div class='kv'><span>Поддержка</span><b id='aS'>—</b></div><div class='kv'><span>Сопротивление</span><b id='aR'>—</b></div><div class='kv'><span>Изменение за период</span><b id='aC'>—</b></div><div class='kv'><span>Волатильность</span><b id='aV'>—</b></div><div class='kv'><span>RSI 14</span><b id='aI'>—</b></div><div class='bar'><i id='aB'></i></div></div>
+<div class='pc glass'><small>Сильные просадки за выбранный период</small><div id='dr'></div></div>
+</aside></div></div></section>
+
+<section class='market stk teal' id='lab'><div class='wrap wide'>
+<div class='head rv'><h2>Аналитика<small>Наблюдение и сравнение рынка без торговых кнопок</small></h2><div class='rng' id='lper'></div></div>
+<div class='glass cmpb rv'><div><b>Сравнение активов</b><p>Выбери 2–3 актива: график показывает процентное изменение за период, чтобы видеть, кто растёт быстрее.</p></div><div class='chips' id='cch'></div><canvas id='cmp'></canvas><div class='leg' id='cleg'></div></div>
+<div class='lab2'>
+<div class='glass pb rv'><div><b>Пульс рынка</b><p>Цвет и свечение плитки показывают силу изменения за 24ч, крупные плитки — самые сильные движения.</p></div><div class='tabs' id='hft'><button class='tab on' data-f='all'>Все</button><button class='tab' data-f='c'>Криптовалюты</button><button class='tab' data-f='f'>Валюты</button></div><div class='heat' id='heat'></div></div>
+<div class='glass pb rv'><div><b>Волатильность и диапазоны</b><p>Выбери актив из сравнения: уровень волатильности, диапазон колебаний и ключевые ориентиры.</p></div><div class='chips' id='vch'></div><div id='vol'></div></div>
+</div>
+<div class='glass pb rv'><div><b>Валютный радар</b><p>Взаимная динамика денежных валют за 24ч: кто укрепляется, а кто слабеет относительно других.</p></div><div class='radar'><canvas id='rad'></canvas><div class='mx' id='mx'></div></div></div>
+</div></section>
+
+<section class='market' id='news'><div class='wrap'>
+<div class='head rv'><h2>Новости<small>Демо-лента: заголовки составлены для примера</small></h2><div class='tabs' id='nt'><button class='tab on' data-n=''>Все</button><button class='tab' data-n='Bitcoin'>Bitcoin</button><button class='tab' data-n='Рынок'>Рынок</button><button class='tab' data-n='Регуляция'>Регуляция</button></div></div>
+<div class='ngrid' id='ng'></div></div></section>
+</div>
+
+<div id='bulb' aria-hidden='true'><i class='bp'></i><i class='bt'></i></div>
+<div class='tabs lang' id='lang'><button class='tab' data-l='ru'>RU</button><button class='tab' data-l='en'>EN</button><button class='tab' data-l='es'>ES</button></div>
+<nav class='nav' id='nav'><button class='on' data-i='0'>Главная</button><button data-i='1'>Рынок</button><button data-i='2'>Активы</button><button data-i='3'>Аналитика</button><button data-i='4'>Новости</button></nav>
+<div class='toast glass' id='toast' role='status'></div>
+
+<div class="ov" id="ov" aria-hidden="true">
+  <div class="modal glass" role="dialog" aria-modal="true">
+    <div class="mh">
+      <div><h3 id="mT">—</h3><div class="mp" id="mP">—</div><div id="mC"></div></div>
+      <button class="x" id="mX" aria-label="Закрыть">✕</button>
+    </div>
+    <canvas id="big"></canvas>
+    <div class="rng" id="rng"><button data-n="24">1Д</button><button data-n="42" class="on">7Д</button><button data-n="60">30Д</button><button data-n="90">1Г</button></div>
+    <div class="mi"><div><span>Капитализация</span><b id="mM">—</b></div><div><span>Минимум периода</span><b id="mL">—</b></div><div><span>Максимум периода</span><b id="mH">—</b></div></div>
+    <button class="go" id="mO" style="margin-top:14px">Открыть в разделе «Активы»</button>
+  </div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+var rnd=Math.random;
+var L=(function(){try{return localStorage.getItem('cw-lang')}catch(e){return null}})();if(['ru','en','es'].indexOf(L)<0)L='ru';
+var LOC={ru:'ru-RU',en:'en-US',es:'es-ES'};
+var D={
+'Мир финансов в одном месте':['The world of finance in one place','El mundo de las finanzas en un solo lugar'],
+'Контролируйте финансовые рынки в одном месте':['Control financial markets in one place','Controla los mercados financieros en un solo lugar'],
+'Следите за изменениями курсов криптовалют и мировых денежных валют в режиме реального времени. Анализируйте динамику, отслеживайте колебания и будьте в курсе важных изменений рынка.':['Follow crypto and world currency rates in real time. Analyze the dynamics, track fluctuations and stay aware of important market changes.','Sigue los cambios de criptomonedas y divisas del mundo en tiempo real. Analiza la dinámica, vigila las fluctuaciones y entérate de los cambios importantes del mercado.'],
+'Следите за движением рынка':['Follow the market','Sigue el movimiento del mercado'],
+'Наблюдайте за изменениями стоимости криптовалют и мировых валют. Изучайте динамику курсов, сравнивайте показатели и отслеживайте рыночные тенденции в удобном формате. Вся необходимая информация — на одном экране.':['Watch how crypto and world currency prices change. Study rate dynamics, compare figures and follow market trends in a convenient format. All the information you need is on one screen.','Observa los cambios de valor de criptomonedas y divisas. Estudia la dinámica de las cotizaciones, compara datos y sigue las tendencias en un formato cómodo. Toda la información necesaria en una sola pantalla.'],
+'Всё необходимое для удобного анализа':['Everything for convenient analysis','Todo lo necesario para analizar con comodidad'],
+'Удобно':['Convenient','Cómodo'],'— понятный и простой интерфейс.':['— a clear and simple interface.','— una interfaz clara y sencilla.'],
+'Мобильно':['Mobile','Móvil'],'— доступ к рынку с любого устройства.':['— access the market from any device.','— acceso al mercado desde cualquier dispositivo.'],
+'Компактно':['Compact','Compacto'],'— вся важная информация в одном месте.':['— all key information in one place.','— toda la información importante en un solo lugar.'],
+'Быстро':['Fast','Rápido'],'— оперативное отображение изменений курсов.':['— rates update instantly.','— las cotizaciones se actualizan al instante.'],
+'Надёжно':['Reliable','Fiable'],'— стабильная работа и актуальные данные.':['— stable operation and up-to-date data.','— funcionamiento estable y datos actuales.'],
+'Современно':['Modern','Moderno'],'— наглядные графики и динамика валют.':['— clear charts and currency dynamics.','— gráficos claros y dinámica de las divisas.'],
+'Листайте вниз':['Scroll down','Desliza hacia abajo'],
+'Главная':['Home','Inicio'],'Рынок':['Market','Mercado'],'Активы':['Assets','Activos'],'Новости':['News','Noticias'],
+'Рынок сейчас':['Market now','Mercado ahora'],'Цены обновляются каждые полторы секунды':['Prices update every 1.5 seconds','Los precios se actualizan cada 1,5 segundos'],
+'Криптовалюты':['Cryptocurrencies','Criptomonedas'],'Валюты':['Currencies','Divisas'],'Избранное':['Favorites','Favoritos'],
+'Капитализация рынка':['Market cap','Capitalización del mercado'],'Лидер роста':['Top gainer','Mayor subida'],'Лидер падения':['Top loser','Mayor caída'],
+'Название':['Name','Nombre'],'Цена':['Price','Precio'],'24ч':['24h','24h'],'Капитализация':['Market cap','Capitalización'],'7 дней':['7 days','7 días'],
+'Ничего не найдено. Измените запрос или откройте другую вкладку.':['Nothing found. Change the query or open another tab.','No se encontró nada. Cambia la búsqueda o abre otra pestaña.'],
+'Конвертер':['Converter','Conversor'],
+'CryptoWarm · демонстрационные данные, не являются инвестиционной рекомендацией':['CryptoWarm · demo data, not investment advice','CryptoWarm · datos de demostración, no son una recomendación de inversión'],
+'Минимум периода':['Period low','Mínimo del periodo'],'Максимум периода':['Period high','Máximo del periodo'],
+'1Д':['1D','1D'],'7Д':['7D','7D'],'30Д':['30D','30D'],'1Г':['1Y','1A'],
+'Открыть в разделе «Активы»':['Open in Assets','Abrir en Activos'],
+'Выбор актива':['Choose an asset','Elige un activo'],
+'Выбери криптовалюту или денежную валюту: график, индикаторы и просадки пересчитаются под выбранный актив.':['Pick a cryptocurrency or a fiat currency: the chart, indicators and drawdowns are recalculated for it.','Elige una criptomoneda o una divisa: el gráfico, los indicadores y las caídas se recalculan para ella.'],
+'Денежные валюты':['Fiat currencies','Divisas'],
+'Терминал в реальном времени, свечи обновляются на лету':['Real-time terminal, candles update on the fly','Terminal en tiempo real, las velas se actualizan al instante'],
+'Валюта графика':['Chart currency','Moneda del gráfico'],
+'Выбери, в какой валюте измерять цену. График и показатели справа пересчитаются сразу.':['Choose the currency to measure the price in. The chart and the figures on the right update instantly.','Elige en qué moneda medir el precio. El gráfico y los datos de la derecha se recalculan al instante.'],
+'Свечи':['Candles','Velas'],'Линия':['Line','Línea'],
+'Максимум 24ч':['24h high','Máximo 24h'],'Минимум 24ч':['24h low','Mínimo 24h'],'Объём 24ч':['24h volume','Volumen 24h'],
+'Аналитика периода':['Period analytics','Análisis del periodo'],'Поддержка':['Support','Soporte'],'Сопротивление':['Resistance','Resistencia'],
+'Изменение за период':['Change over period','Cambio en el periodo'],'Волатильность':['Volatility','Volatilidad'],
+'Сильные просадки за выбранный период':['Major drawdowns in the selected period','Mayores caídas del periodo elegido'],
+'Демо-лента: заголовки составлены для примера':['Demo feed: headlines are made up as examples','Noticias de demostración: titulares de ejemplo'],
+'Все':['All','Todas'],'Регуляция':['Regulation','Regulación'],'Технологии':['Technology','Tecnología'],
+'Поиск по названию':['Search by name','Buscar por nombre'],'Поиск':['Search','Buscar'],'Закрыть':['Close','Cerrar'],'Сумма':['Amount','Cantidad'],'Из':['From','De'],'В':['To','A'],
+'В избранное':['Add to favorites','Añadir a favoritos'],'Растущий график':['Rising chart','Gráfico en alza'],
+'1м':['1m','1m'],'5м':['5m','5m'],'10м':['10m','10m'],'15м':['15m','15m'],'1ч':['1h','1h'],'5ч':['5h','5h'],'1д':['1d','1d'],'1н':['1w','1sem'],'1мес':['1mo','1mes'],'1г':['1y','1a'],'Всё время':['All time','Todo'],
+'Объём':['Volume','Volumen'],'Макс. просадка от пика':['Max drawdown from peak','Caída máx. desde el pico'],'Свеча':['Candle','Vela'],
+'Перекуплен':['Overbought','Sobrecompra'],'Перепродан':['Oversold','Sobreventa'],'Нейтрально':['Neutral','Neutral'],
+'за 24ч':['24h','24h'],'за $1':['per $1','por $1'],'только что':['just now','ahora mismo'],'мин':['min','min'],'ч':['h','h'],
+'Аналитика':['Analytics','Análisis'],
+'Наблюдение и сравнение рынка без торговых кнопок':['Market observation and comparison, no trading buttons','Observación y comparación del mercado, sin botones de trading'],
+'Сравнение активов':['Asset comparison','Comparación de activos'],
+'Выбери 2–3 актива: график показывает процентное изменение за период, чтобы видеть, кто растёт быстрее.':['Pick 2–3 assets: the chart shows the percentage change over the period so you can see who grows faster.','Elige 2–3 activos: el gráfico muestra el cambio porcentual del periodo para ver quién crece más rápido.'],
+'Пульс рынка':['Market pulse','Pulso del mercado'],
+'Цвет и свечение плитки показывают силу изменения за 24ч, крупные плитки — самые сильные движения.':['Tile color and glow show the strength of the 24h change; large tiles are the strongest moves.','El color y el brillo de cada baldosa muestran la fuerza del cambio en 24h; las grandes son los movimientos más fuertes.'],
+'Волатильность и диапазоны':['Volatility and ranges','Volatilidad y rangos'],
+'Выбери актив из сравнения: уровень волатильности, диапазон колебаний и ключевые ориентиры.':['Pick an asset from the comparison: volatility level, price range and key reference levels.','Elige un activo de la comparación: nivel de volatilidad, rango de precios y niveles clave.'],
+'Валютный радар':['Currency radar','Radar de divisas'],
+'Взаимная динамика денежных валют за 24ч: кто укрепляется, а кто слабеет относительно других.':['Mutual dynamics of fiat currencies over 24h: who strengthens and who weakens against the others.','Dinámica mutua de las divisas en 24h: cuáles se fortalecen y cuáles se debilitan frente a las demás.'],
+'Уровень волатильности':['Volatility level','Nivel de volatilidad'],
+'Минимум':['Low','Mínimo'],
+'Максимум':['High','Máximo'],
+'Средний ход':['Average move','Movimiento medio'],
+'Сопротивление R1':['Resistance R1','Resistencia R1'],
+'Опорная точка':['Pivot point','Punto pivote'],
+'Сейчас':['Now','Ahora'],
+'Поддержка S1':['Support S1','Soporte S1'],
+'Низкая':['Low','Baja'],
+'Умеренная':['Moderate','Moderada'],
+'Высокая':['High','Alta'],
+'Доллар США':['US dollar','Dólar estadounidense'],
+'Евро':['Euro','Euro'],'Фунт стерлингов':['Pound sterling','Libra esterlina'],'Российский рубль':['Russian ruble','Rublo ruso'],'Японская иена':['Japanese yen','Yen japonés'],
+'Китайский юань':['Chinese yuan','Yuan chino'],'Швейцарский франк':['Swiss franc','Franco suizo'],'Турецкая лира':['Turkish lira','Lira turca'],'Канадский доллар':['Canadian dollar','Dólar canadiense'],'Казахстанский тенге':['Kazakhstani tenge','Tenge kazajo']
+};
+function T(s){return L==='ru'?s:(D[s]?D[s][L==='en'?0:1]:s)}
+var SKIP='#tb,#dr,#ng,#mT,#mC,#cR,#sTop,#sLow,#bC,#bT,#tip,#toast';
+function applyLang(){document.documentElement.lang=L;document.title='CryptoWarm — '+T('Мир финансов в одном месте');
+ var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n,a=[];while(n=w.nextNode())a.push(n);
+ a.forEach(function(n){var p=n.parentNode;if(!p||p.tagName==='SCRIPT'||p.tagName==='STYLE'||(p.closest&&p.closest(SKIP)))return;
+  if(n.__o===undefined)n.__o=n.nodeValue;var t=n.__o.trim();if(!t)return;n.nodeValue=n.__o.match(/^\s*/)[0]+T(t)+n.__o.match(/\s*$/)[0]});
+ document.querySelectorAll('[placeholder],[aria-label]').forEach(function(e){['placeholder','aria-label'].forEach(function(k){if(e.hasAttribute(k)){e['__'+k]=e['__'+k]||e.getAttribute(k);e.setAttribute(k,T(e['__'+k]))}})});
+ document.querySelectorAll('#lang button').forEach(function(b){b.classList.toggle('on',b.dataset.l===L)})}
+function star(cx,cy,R,r,n){var p=[];for(var i=0;i<n*2;i++){var a=Math.PI*i/n-Math.PI/2,q=i%2?r:R;p.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return'<polygon points="'+p.join(' ')+'"/>'}
+var FL={
+USD:function(){var t='<rect width="24" height="16" fill="#fff"/>';for(var i=0;i<4;i++)t+='<rect y="'+(i*4.57)+'" width="24" height="2.29" fill="#b22234"/>';return t+'<rect width="10" height="9.1" fill="#3c3b6e"/>'},
+EUR:function(){var t='<rect width="24" height="16" fill="#039"/><g fill="#fc0">';for(var i=0;i<12;i++)t+='<circle cx="'+(12+4.8*Math.cos(i*Math.PI/6)).toFixed(2)+'" cy="'+(8+4.8*Math.sin(i*Math.PI/6)).toFixed(2)+'" r=".9"/>';return t+'</g>'},
+GBP:function(){return'<rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0L24 16M24 0L0 16" stroke="#c8102e" stroke-width="1"/><path d="M12 0V16M0 8H24" stroke="#fff" stroke-width="5"/><path d="M12 0V16M0 8H24" stroke="#c8102e" stroke-width="3"/>'},
+RUB:function(){return'<rect width="24" height="16" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/>'},
+JPY:function(){return'<rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4.8" fill="#bc002d"/>'},
+CNY:function(){return'<rect width="24" height="16" fill="#de2910"/><g fill="#ffde00">'+star(5,4.6,3,1.2,5)+star(10,2,1,.4,5)+star(11.5,4,1,.4,5)+star(11.5,6.6,1,.4,5)+star(10,8.6,1,.4,5)+'</g>'},
+CHF:function(){return'<rect width="24" height="16" fill="#d52b1e"/><rect x="10.5" y="3" width="3" height="10" fill="#fff"/><rect x="7" y="6.5" width="10" height="3" fill="#fff"/>'},
+TRY:function(){return'<rect width="24" height="16" fill="#e30a17"/><circle cx="9" cy="8" r="4" fill="#fff"/><circle cx="10.2" cy="8" r="3.2" fill="#e30a17"/><g fill="#fff">'+star(14.3,8,2,.8,5)+'</g>'},
+CAD:function(){return'<rect width="24" height="16" fill="#fff"/><rect width="6" height="16" fill="#d52b1e"/><rect x="18" width="6" height="16" fill="#d52b1e"/><g fill="#d52b1e">'+star(12,8.3,4,1.8,8)+'</g>'},
+KZT:function(){return'<rect width="24" height="16" fill="#00afca"/><circle cx="12" cy="7" r="3.2" fill="#fec50c"/><rect x="6" y="11.5" width="12" height="1.2" fill="#fec50c"/>'}
+};
+function flag(k){return FL[k]?'<svg class="fl" viewBox="0 0 24 16" width="22" height="15" aria-hidden="true">'+FL[k]()+'</svg>':''}
+function dot(x){return'<span class="dot" style="background:'+x.col+'">'+x.k.slice(0,3)+'</span>'}
+function icon(x){return x.r?flag(x.k):dot(x)}
+function ic(k){if(FL[k])return flag(k);var c=coins.filter(function(z){return z.k===k})[0];return c?dot(c):''}
+function cflags(){$('#fF').innerHTML=ic($('#cF').value);$('#fT').innerHTML=ic($('#cT').value)}
+
+var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- данные ---------- */
+function walk(end,n,vol){var a=[end];for(var i=1;i<n;i++)a.unshift(a[0]*(1+(rnd()-.5)*vol));return a}
+var coins=[
+ {k:"BTC",n:"Bitcoin",p:97250,m:1.92e12,col:"#f7931a",v:.02},
+ {k:"ETH",n:"Ethereum",p:3640,m:4.38e11,col:"#9db2ff",v:.025},
+ {k:"BNB",n:"BNB",p:692,m:1.0e11,col:"#f3ba2f",v:.02},
+ {k:"SOL",n:"Solana",p:212,m:1.0e11,col:"#14f195",v:.035},
+ {k:"XRP",n:"XRP",p:2.41,m:1.38e11,col:"#cfd4da",v:.035},
+ {k:"TON",n:"Toncoin",p:5.62,m:1.4e10,col:"#4db2ff",v:.035},
+ {k:"DOGE",n:"Dogecoin",p:.384,m:5.6e10,col:"#e1b64a",v:.045},
+ {k:"ADA",n:"Cardano",p:1.05,m:3.7e10,col:"#6fa2ff",v:.035}
+];
+var fiats=[
+ {k:"EUR",n:"Евро",r:.92},{k:"GBP",n:"Фунт стерлингов",r:.79},{k:"RUB",n:"Российский рубль",r:92},
+ {k:"JPY",n:"Японская иена",r:150.4},{k:"CNY",n:"Китайский юань",r:7.24},{k:"CHF",n:"Швейцарский франк",r:.88},
+ {k:"TRY",n:"Турецкая лира",r:32.6},{k:"CAD",n:"Канадский доллар",r:1.36},{k:"KZT",n:"Казахстанский тенге",r:520}
+];
+coins.forEach(function(c){c.p0=c.p;c.h=walk(c.p,42,c.v*.9);c.c=(c.p/c.h[18]-1)*100;c.d=0});
+fiats.forEach(function(f){f.r0=f.r;f.p=1/f.r;f.m=null;f.col="#b784ff";f.v=.002;f.h=walk(f.p,42,.008);f.c=(f.p/f.h[30]-1)*100;f.d=0});
+var HK=[],openAsset=function(){},fav={BTC:1,ETH:1},tab="crypto",sortK=null,sortDir=-1,query="",open=null;
+
+/* ---------- формат ---------- */
+function money(v){var d=v>=100?2:v>=1?3:v>=.01?4:6;return v.toLocaleString(LOC[L],{minimumFractionDigits:d,maximumFractionDigits:d})}
+function big(v){var q=v>=1e12?[1e12,2,0]:v>=1e9?[1e9,1,1]:[1e6,0,2],t=(v/q[0]).toFixed(q[1]);return L==="ru"?t+" "+["трлн","млрд","млн"][q[2]]+" $":L==="en"?"$"+t+["T","B","M"][q[2]]:t+" "+["B","mil M","M"][q[2]]+" $"}
+function pct(v){return(v>=0?"+":"")+v.toFixed(2)+"%"}
+function spark(a,up){var w=110,h=30,mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),s=mx-mn||1,d="";
+ a.forEach(function(v,i){d+=(i?"L":"M")+(i/(a.length-1)*w).toFixed(1)+" "+(h-(v-mn)/s*h).toFixed(1)});
+ return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'"><path d="'+d+'" fill="none" stroke="'+(up?"#3ddc97":"#ff5c7a")+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+
+/* ---------- таблица ---------- */
+function list(){
+ var src=tab==="fiat"?fiats:coins;
+ if(tab==="fav")src=coins.filter(function(c){return fav[c.k]});
+ var q=query.trim().toLowerCase();
+ var r=src.filter(function(x){return!q||x.n.toLowerCase().indexOf(q)>-1||x.k.toLowerCase().indexOf(q)>-1});
+ if(sortK)r=r.slice().sort(function(a,b){var x=a[sortK],y=b[sortK];if(typeof x==="string")return sortDir*(x<y?1:-1)*-1;return sortDir*((x||0)-(y||0))});
+ return r}
+function render(){
+ var r=list(),tb=$("#tb");
+ $("#empty").hidden=r.length>0;
+ tb.innerHTML=r.map(function(x,i){
+  var isF=!!x.r;
+  return '<tr data-k="'+x.k+'"><td><button class="star'+(fav[x.k]?" on":"")+'" data-s="'+x.k+'" aria-label="В избранное">★</button><button class="op" data-o="'+x.k+'" aria-label="Открыть в разделе «Активы»">↗</button></td><td>'+(i+1)+'</td>'+
+  '<td><div class="nm">'+icon(x)+'<span>'+T(x.n)+'<small>'+x.k+'</small></span></div></td>'+
+  '<td class="pr">'+(isF?"":"$")+money(isF?x.r:x.p)+(isF?" "+T("за $1"):"")+'</td><td class="ch '+(x.c>=0?"up":"dn")+'">'+pct(x.c)+'</td>'+
+  '<td class="hc">'+(x.m?big(x.m):"—")+'</td><td class="hc sp">'+spark(x.h,x.c>=0)+'</td></tr>'}).join("");
+ stats()}
+function stats(){
+ var t=coins.reduce(function(s,c){return s+c.m*(c.p/c.p0)},0);$("#sCap").textContent=big(t);
+ var s=coins.slice().sort(function(a,b){return b.c-a.c});
+ $("#sTop").innerHTML=s[0].n+' <span class="up" style="font-size:16px">'+pct(s[0].c)+'</span>';
+ var l=s[s.length-1];$("#sLow").innerHTML=l.n+' <span class="'+(l.c>=0?"up":"dn")+'" style="font-size:16px">'+pct(l.c)+'</span>'}
+function tick(){
+ coins.forEach(function(c){var o=c.p;c.p=Math.max(c.p*(1+(rnd()-.5)*c.v*.35+(c.p0-c.p)/c.p0*.01),.0001);c.d=c.p-o;c.h.push(c.p);c.h.shift();c.c+=(c.p/o-1)*100});
+ fiats.forEach(function(f){var o=f.r;f.r=f.r*(1+(rnd()-.5)*.0012+(f.r0-f.r)/f.r0*.02);f.p=1/f.r;f.c+=(f.r<o?1:-1)*Math.abs(f.r/o-1)*100;f.d=o-f.r;f.h.push(f.p);f.h.shift()});
+ document.querySelectorAll("#tb tr").forEach(function(tr){
+  var x=find(tr.dataset.k);if(!x)return;var isF=!!x.r;
+  var pr=tr.querySelector(".pr"),ch=tr.querySelector(".ch"),sp=tr.querySelector(".sp");
+  pr.textContent=(isF?"":"$")+money(isF?x.r:x.p)+(isF?" "+T("за $1"):"");
+  ch.textContent=pct(x.c);ch.className="ch "+(x.c>=0?"up":"dn");
+  if(sp)sp.innerHTML=spark(x.h,x.c>=0);
+  tr.classList.remove("fl-up","fl-dn");void tr.offsetWidth;tr.classList.add(x.d>=0?"fl-up":"fl-dn")});
+ stats();conv();if(open)modal(false)}
+function find(k){return coins.concat(fiats).filter(function(x){return x.k===k})[0]}
+$("#tb").addEventListener("click",function(e){
+ var op=e.target.closest(".op");if(op){openAsset(op.dataset.o);return}var s=e.target.closest(".star");
+ if(s){var k=s.dataset.s;fav[k]=!fav[k];s.classList.toggle("on",!!fav[k]);if(tab==="fav")render();e.stopPropagation();return}
+ var tr=e.target.closest("tr");if(tr)show(tr.dataset.k)});
+document.querySelectorAll(".tab").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on")});b.classList.add("on");tab=b.dataset.t;sortK=null;render()})});
+$("#q").addEventListener("input",function(e){query=e.target.value;render()});
+document.querySelectorAll("th[data-k]").forEach(function(th){th.addEventListener("click",function(){
+ var k=th.dataset.k;if(k==="p"&&tab==="fiat")k="r";sortDir=sortK===k?-sortDir:-1;sortK=k;
+ document.querySelectorAll("th").forEach(function(x){x.classList.remove("on")});th.classList.add("on");render()})});
+
+/* ---------- графики ---------- */
+function prep(cv){var d=Math.min(window.devicePixelRatio||1,2),w=cv.clientWidth,h=cv.clientHeight;
+ if(cv.width!==w*d||cv.height!==h*d){cv.width=w*d;cv.height=h*d}
+ var x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return{x:x,w:w,h:h}}
+function line(cv,a,col,prog,grid){
+ var o=prep(cv),x=o.x,w=o.w,h=o.h,pad=14,mn=Math.min.apply(0,a),mx=Math.max.apply(0,a),s=mx-mn||1;
+ if(grid){x.strokeStyle="rgba(139,61,255,.16)";x.lineWidth=1;for(var g=1;g<5;g++){x.beginPath();x.moveTo(0,h*g/5);x.lineTo(w,h*g/5);x.stroke()}}
+ var n=Math.max(2,Math.floor((a.length-1)*prog)+1),pts=[];
+ for(var i=0;i<n;i++){var f=(i<a.length-1&&i===n-1&&prog<1)?(a.length-1)*prog-Math.floor((a.length-1)*prog):0;
+  pts.push([i/(a.length-1)*w,h-pad-((a[i]-mn)/s)*(h-pad*2)])}
+ var gr=x.createLinearGradient(0,0,w,0);gr.addColorStop(0,"#5b21b6");gr.addColorStop(1,col);
+ x.beginPath();pts.forEach(function(p,i){i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});
+ var last=pts[pts.length-1];
+ x.save();x.shadowColor=col;x.shadowBlur=18;x.strokeStyle=gr;x.lineWidth=3;x.lineJoin="round";x.lineCap="round";x.stroke();x.restore();
+ x.lineTo(last[0],h);x.lineTo(0,h);x.closePath();
+ var fg=x.createLinearGradient(0,0,0,h);fg.addColorStop(0,"rgba(139,61,255,.38)");fg.addColorStop(1,"rgba(139,61,255,0)");x.fillStyle=fg;x.fill();
+ x.beginPath();x.arc(last[0],last[1],5,0,7);x.fillStyle="#fff";x.shadowColor=col;x.shadowBlur=16;x.fill();
+ return last}
+/* график героя: фиолетовые свечи, тренд вверх */
+var hc=$("#heroChart"),cd=[];
+function genC(){cd.length=0;var o=30;for(var i=0;i<16;i++){var up=rnd()<(o<30+i*1.6+26?.88:.12),m=up?42+rnd()*24:34+rnd()*20,c=o+(up?m:-m);cd.push({o:o,c:c,h:Math.max(o,c)+1+rnd()*3,l:Math.min(o,c)-1-rnd()*3});o=c}}genC();
+function candles(ts,p,al){
+ var q=prep(hc),x=q.x,w=q.w,h=q.h,pad=16,n=cd.length,mn=1e9,mx=-1e9;x.globalAlpha=al;
+ cd.forEach(function(d){mn=Math.min(mn,d.l);mx=Math.max(mx,d.h)});
+ var s=mx-mn;function Y(v){return h-pad-(v-mn)/s*(h-pad*2)}
+ x.strokeStyle="rgba(139,61,255,.18)";x.lineWidth=1;
+ for(var g=1;g<5;g++){x.beginPath();x.moveTo(0,h*g/5);x.lineTo(w,h*g/5);x.stroke()}
+ var sh=p*n,full=Math.floor(sh),cw=w/n,bw=cw*.78;
+ for(var i=0;i<Math.min(n,Math.ceil(sh));i++){
+  var d=cd[i],k=i<full?1:sh-full,cl=d.o+(d.c-d.o)*k,hi=d.o+(d.h-d.o)*k,lo=d.o+(d.l-d.o)*k;
+  if(p>=1&&i===n-1){cl+=Math.sin(ts/650)*1.6;hi=Math.max(hi,cl);lo=Math.min(lo,cl)}
+  var up=cl>=d.o,xc=(i+.5)*cw,yo=Y(d.o),yc=Y(cl),top=Math.min(yo,yc),bh=Math.max(Math.abs(yo-yc),2);
+  x.save();x.shadowColor="#8b3dff";x.shadowBlur=12;x.strokeStyle=up?"#c9a0ff":"#7c3aed";x.lineWidth=1.6;
+  x.beginPath();x.moveTo(xc,Y(hi));x.lineTo(xc,Y(lo));x.stroke();
+  var gr=x.createLinearGradient(0,top,0,top+bh);
+  if(up){gr.addColorStop(0,"#d4b3ff");gr.addColorStop(1,"#8b3dff");x.fillStyle=gr;x.fillRect(xc-bw/2,top,bw,bh)}
+  else{x.fillStyle="#1a0b33";x.fillRect(xc-bw/2,top,bw,bh);x.strokeRect(xc-bw/2,top,bw,bh)}
+  x.restore()}}
+var t0=null,delay=900,dur=4200,hold=2800,fade=700;
+function heroLoop(ts){
+ if(!t0)t0=ts;var e=ts-t0-delay,al=1;
+ if(e>=dur+hold+fade){t0=ts;delay=300;genC();e=-300}
+ var p=reduce?1:Math.min(Math.max(e,0)/dur,1);p=1-Math.pow(1-p,2.2);
+ if(e>dur+hold)al=Math.max(0,1-(e-dur-hold)/fade);
+ candles(ts,p,al);requestAnimationFrame(heroLoop)}
+requestAnimationFrame(heroLoop);
+
+/* ---------- окно монеты ---------- */
+var ov=$("#ov"),rngN=42,series=null;
+function show(k){open=k;rngN=42;document.querySelectorAll("#rng button").forEach(function(b){b.classList.toggle("on",b.dataset.n==="42")});
+ var x=find(k);series=walk(x.r?x.p:x.p,rngN,(x.v||.01)*.8);ov.classList.add("show");ov.setAttribute("aria-hidden","false");modal(true)}
+function modal(reset){
+ var x=find(open);if(!x)return;var isF=!!x.r,cur=isF?x.r:x.p;
+ if(reset)series=walk(isF?x.p:x.p,rngN,(x.v||.01)*.9);
+ else{series[series.length-1]=x.p}
+ var arr=isF?series.map(function(v){return 1/v}):series;
+ $("#mT").innerHTML=(isF?flag(x.k)+" ":"")+T(x.n)+" ("+x.k+")";$("#mP").textContent=(isF?"":"$")+money(cur)+(isF?" "+T("за $1"):"");
+ $("#mC").innerHTML='<span class="'+(x.c>=0?"up":"dn")+'">'+pct(x.c)+' '+T('за 24ч')+'</span>';
+ $("#mM").textContent=x.m?big(x.m):"—";
+ var mn=Math.min.apply(0,arr),mx=Math.max.apply(0,arr);
+ $("#mL").textContent=(isF?"":"$")+money(mn);$("#mH").textContent=(isF?"":"$")+money(mx);
+ line($("#big"),series,x.c>=0?"#3ddc97":"#ff5c7a",1,true)}
+function close(){open=null;ov.classList.remove("show");ov.setAttribute("aria-hidden","true")}
+$("#mX").addEventListener("click",close);$("#mO").addEventListener("click",function(){var k=open;close();if(k)openAsset(k)});
+ov.addEventListener("click",function(e){if(e.target===ov)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+document.querySelectorAll("#rng button").forEach(function(b){b.addEventListener("click",function(){
+ document.querySelectorAll("#rng button").forEach(function(z){z.classList.remove("on")});b.classList.add("on");rngN=+b.dataset.n;modal(true)})});
+
+/* ---------- конвертер ---------- */
+var assets=coins.map(function(c){return{k:c.k,get:function(){return c.p}}}).concat([{k:"USD",get:function(){return 1}}],fiats.map(function(f){return{k:f.k,get:function(){return 1/f.r}}}));
+var opt=assets.map(function(a){return'<option value="'+a.k+'">'+a.k+'</option>'}).join("");
+$("#cF").innerHTML=opt;$("#cT").innerHTML=opt;$("#cF").value="BTC";$("#cT").value="USD";
+function conv(){var a=parseFloat($("#cA").value)||0,f=assets.filter(function(x){return x.k===$("#cF").value})[0],t=assets.filter(function(x){return x.k===$("#cT").value})[0];
+ var v=a*f.get()/t.get();$("#cR").textContent=a.toLocaleString(LOC[L])+" "+f.k+" = "+v.toLocaleString(LOC[L],{maximumFractionDigits:v>=1?2:6})+" "+t.k;cflags()}
+["#cA","#cF","#cT"].forEach(function(s){$(s).addEventListener("input",conv)});
+
+/* ---------- скролл: страница 2 плавно накрывает страницу 1 ---------- */
+var hero=$('#hero'),tk=false,secs=[hero,$('#market'),$('#btc'),$('#lab'),$('#news')],navb=document.querySelectorAll('#nav button');
+function stick(){secs.forEach(function(s){s.style.setProperty('--top',Math.min(0,window.innerHeight-s.offsetHeight)+'px')})}
+function starts(){var o=0;return secs.map(function(s){var r=o;o+=s.offsetHeight;return r})}
+function onScroll(){var vh=window.innerHeight,desk=window.innerWidth>=900;
+ secs.forEach(function(s,i){var nx=secs[i+1];if(!nx)return;var p=desk?Math.min(Math.max(1-nx.getBoundingClientRect().top/vh,0),1):0;
+  if(i===0){s.style.transform='scale('+(1-.07*p)+')';s.style.opacity=1-.75*p}else{s.style.filter=p>0?'brightness('+(1-.55*p)+')':'none'}});
+ var st=starts(),y=window.scrollY+vh*.4,a=0;st.forEach(function(v,i){if(y>=v)a=i});navb.forEach(function(b,i){b.classList.toggle('on',i===a)});tk=false}
+navb.forEach(function(b){b.addEventListener('click',function(){window.scrollTo({top:starts()[+b.dataset.i],behavior:reduce?'auto':'smooth'})})});
+window.addEventListener('resize',stick);if(window.ResizeObserver){var ro=new ResizeObserver(stick);secs.forEach(function(s){ro.observe(s)})}
+window.addEventListener("scroll",function(){if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});
+window.addEventListener("resize",onScroll);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);(function(t){setTimeout(function(){t.style.transitionDelay=""},1300)})(e.target)}})},{threshold:.12});
+document.querySelectorAll(".rv").forEach(function(el,i){el.style.transitionDelay=(i*.08)+"s";io.observe(el)});
+
+/* ---------- терминал активов ---------- */
+(function(){
+var CUR=['USD','EUR','GBP','RUB','JPY','CNY','CHF','TRY','CAD','KZT'],SY={USD:'$',EUR:'€',GBP:'£',RUB:'₽',JPY:'¥',CNY:'¥',CHF:'CHF ',TRY:'₺',CAD:'C$',KZT:'₸'};
+var TF=[['1м',6e4,.00025],['5м',3e5,.0004],['10м',6e5,.0005],['15м',9e5,.0006],['1ч',36e5,.0009],['5ч',18e6,.0016],['1д',864e5,.003],['1н',6048e5,.006],['1мес',2592e6,.012],['1г',31536e6,.045],['Всё время',5.33e11,.2]];
+var N=60,cur='USD',view='c',ti=3,hov=-1,sel=-1,S=[],cv=$('#bt'),A=coins[0],DR=[],lastDr='';
+function rate(){return cur==='USD'?1:fiats.filter(function(f){return f.k===cur})[0].r}
+function fmt(v){return SY[cur]+money(v*rate())}
+function ax(v){var z=v*rate();return z.toLocaleString(LOC[L],{maximumFractionDigits:z>=100?0:2})}
+function mk(q){return function(){q|=0;q=q+0x6D2B79F5|0;var t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gs(r){return Math.sqrt(-2*Math.log(r()||1e-9))*Math.cos(6.2832*r())}
+function hs(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
+function build(i){var P=A.p,sg=TF[i][2]*Math.max(.05,(A.v||.02)/.02),d=TF[i][1]/N,r=mk(i*977+13+hs(A.k)),now=Date.now(),W=[0],cs=[];
+ for(var k=1;k<N;k++)W.push(W[k-1]+gs(r)*sg);
+ var lS=(i===10&&!A.r)?Math.log((A.k==='BTC'?.07:P*2e-3)/P):-sg*Math.sqrt(N)*.9;
+ W.forEach(function(w,k){var f=k/(N-1),c=P*Math.exp(lS*(1-f)+w-f*W[N-1]),o=k?cs[k-1].c:c*Math.exp(-sg*.5),m=Math.max(o,c),n=Math.min(o,c);
+  cs.push({t:now-(N-1-k)*d,o:o,c:c,h:m*(1+r()*sg*.7),l:n*(1-r()*sg*.7),v:(2+r()*8)*(1+Math.abs(c/o-1)/sg)*(i>7?40:1)})});
+ S[i]={cs:cs,d:d};return S[i]}
+function get(i){return S[i]||build(i)}
+function two(n){return(n<10?'0':'')+n}
+function fmtD(t){return new Date(t).toLocaleString(LOC[L],{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+function fmtT(t,d){var z=new Date(t);if(d<2e6)return d<6e4?two(z.getHours())+':'+two(z.getMinutes())+':'+two(z.getSeconds()):two(z.getHours())+':'+two(z.getMinutes());
+ if(d<5e8)return two(z.getDate())+'.'+two(z.getMonth()+1)+' '+two(z.getHours())+':'+two(z.getMinutes());
+ if(d<5e9)return two(z.getDate())+'.'+two(z.getMonth()+1)+'.'+String(z.getFullYear()).slice(2);return String(z.getFullYear())}
+function rsi(cs){var o=[],g=0,l=0,n=14;for(var k=1;k<cs.length;k++){var df=cs[k].c-cs[k-1].c;if(k<=n){g+=Math.max(df,0)/n;l+=Math.max(-df,0)/n}else{g=(g*(n-1)+Math.max(df,0))/n;l=(l*(n-1)+Math.max(-df,0))/n}o[k]=k<n?null:100-100/(1+g/(l||1e-9))}return o}
+function draw(){
+ var s=get(ti),a=s.cs,n=a.length,q=prep(cv),x=q.x,w=q.w,h=q.h,AX=72,cw=(w-AX)/n,lg=ti===10&&!A.r,mH=h*.58,vy=h*.62,vH=h*.1,ry=h*.77,rH=h*.14;
+ var mn=1e99,mx=0,mv=0;a.forEach(function(d){mn=Math.min(mn,d.l);mx=Math.max(mx,d.h);mv=Math.max(mv,d.v)});
+ if(!lg){var pd=(mx-mn)*.06||mx*.001;mn-=pd;mx+=pd}
+ var lmn=Math.log(mn),lmx=Math.log(mx);
+ function Y(v){var f=lg?(Math.log(v)-lmn)/(lmx-lmn):(v-mn)/(mx-mn);return 8+(1-f)*(mH-16)}
+ function X(k){return(k+.5)*cw}
+ x.font='11px system-ui,sans-serif';x.lineWidth=1;
+ for(var g=0;g<5;g++){var v=lg?Math.exp(lmn+(lmx-lmn)*g/4):mn+(mx-mn)*g/4,y=Y(v);x.strokeStyle='rgba(139,61,255,.16)';x.beginPath();x.moveTo(0,y);x.lineTo(w-AX,y);x.stroke();x.fillStyle='rgba(255,255,255,.65)';x.textAlign='left';x.textBaseline='middle';x.fillText(ax(v),w-AX+8,y)}
+ x.textBaseline='alphabetic';x.fillStyle='rgba(255,255,255,.65)';
+ for(g=0;g<5;g++){var k0=Math.round((n-1)*g/4);x.textAlign=g===0?'left':g===4?'right':'center';x.fillText(fmtT(a[k0].t,s.d),g===0?2:g===4?w-AX:X(k0),h-4)}
+ a.forEach(function(d,k){var bh=d.v/mv*vH;x.fillStyle=d.c>=d.o?'rgba(183,132,255,.5)':'rgba(139,61,255,.22)';x.fillRect(X(k)-cw*.3,vy+vH-bh,cw*.6,bh)});
+ if(view==='l'){x.beginPath();a.forEach(function(d,k){k?x.lineTo(X(k),Y(d.c)):x.moveTo(X(k),Y(d.c))});
+  var gr=x.createLinearGradient(0,0,w,0);gr.addColorStop(0,'#5b21b6');gr.addColorStop(1,'#c9a0ff');x.save();x.shadowColor='#8b3dff';x.shadowBlur=14;x.strokeStyle=gr;x.lineWidth=2.5;x.lineJoin='round';x.stroke();x.restore();
+  x.lineTo(X(n-1),mH);x.lineTo(X(0),mH);x.closePath();var fg=x.createLinearGradient(0,0,0,mH);fg.addColorStop(0,'rgba(139,61,255,.4)');fg.addColorStop(1,'rgba(139,61,255,0)');x.fillStyle=fg;x.fill()}
+ else{a.forEach(function(d,k){var up=d.c>=d.o,xc=X(k),bw=cw*.62,yo=Y(d.o),yc=Y(d.c),tp=Math.min(yo,yc),bh=Math.max(Math.abs(yo-yc),2);
+  x.save();x.shadowColor='#8b3dff';x.shadowBlur=6;x.strokeStyle=up?'#c9a0ff':'#7c3aed';x.lineWidth=1.4;x.beginPath();x.moveTo(xc,Y(d.h));x.lineTo(xc,Y(d.l));x.stroke();
+  if(up){var g2=x.createLinearGradient(0,tp,0,tp+bh);g2.addColorStop(0,'#d4b3ff');g2.addColorStop(1,'#8b3dff');x.fillStyle=g2;x.fillRect(xc-bw/2,tp,bw,bh)}else{x.fillStyle='#1a0b33';x.fillRect(xc-bw/2,tp,bw,bh);x.strokeRect(xc-bw/2,tp,bw,bh)}x.restore()})}
+ function ma(p,col){x.beginPath();var st=false;a.forEach(function(d,k){if(k<p-1)return;var m=0;for(var j=k-p+1;j<=k;j++)m+=a[j].c;m/=p;st?x.lineTo(X(k),Y(m)):x.moveTo(X(k),Y(m));st=true});x.strokeStyle=col;x.lineWidth=1.4;x.stroke()}
+ ma(7,'#e9d8ff');ma(25,'#f0b35c');
+ var R=rsi(a);function YR(v){return ry+(1-v/100)*rH}
+ x.setLineDash([4,4]);x.strokeStyle='rgba(139,61,255,.3)';[30,70].forEach(function(v){x.beginPath();x.moveTo(0,YR(v));x.lineTo(w-AX,YR(v));x.stroke();x.fillStyle='rgba(255,255,255,.5)';x.textAlign='left';x.fillText(v,w-AX+8,YR(v)+3)});x.setLineDash([]);
+ x.beginPath();var st=false;R.forEach(function(v,k){if(v==null)return;st?x.lineTo(X(k),YR(v)):x.moveTo(X(k),YR(v));st=true});x.strokeStyle='#b784ff';x.lineWidth=1.6;x.stroke();
+ var lr=R[n-1];x.fillStyle='rgba(255,255,255,.7)';x.textAlign='left';x.fillText('RSI 14: '+(lr==null?'—':lr.toFixed(1)),4,ry-4);x.fillText('MA 7',4,12);x.fillStyle='#f0b35c';x.fillText('MA 25',44,12);
+ x.fillStyle='#ff5c7a';DR.forEach(function(z){var xc=X(z.k),yy=Y(a[z.k].h)-9;x.beginPath();x.moveTo(xc-5,yy-5);x.lineTo(xc+5,yy-5);x.lineTo(xc,yy+3);x.closePath();x.fill()});
+ x.setLineDash([5,4]);x.strokeStyle='rgba(201,160,255,.85)';if(sel>=0&&a[sel]){x.beginPath();x.moveTo(X(sel),0);x.lineTo(X(sel),ry+rH);x.stroke()}
+ var tip=$('#tip');if(hov>=0&&a[hov]){var d=a[hov];x.strokeStyle='rgba(255,255,255,.45)';x.beginPath();x.moveTo(X(hov),0);x.lineTo(X(hov),ry+rH);x.moveTo(0,Y(d.c));x.lineTo(w-AX,Y(d.c));x.stroke();
+  tip.innerHTML=fmtD(d.t)+'<br>O '+fmt(d.o)+' · H '+fmt(d.h)+'<br>L '+fmt(d.l)+' · C '+fmt(d.c)+'<br>'+T('Объём')+' '+d.v.toFixed(1)+(A.r?'':' '+A.k);tip.classList.add('on')}else tip.classList.remove('on');
+ x.setLineDash([3,4]);x.strokeStyle='rgba(183,132,255,.7)';var yl=Y(a[n-1].c);x.beginPath();x.moveTo(0,yl);x.lineTo(w-AX,yl);x.stroke();x.setLineDash([]);
+ x.fillStyle='#8b3dff';x.beginPath();if(x.roundRect)x.roundRect(w-AX+2,yl-10,AX-4,20,8);else x.rect(w-AX+2,yl-10,AX-4,20);x.fill();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(ax(a[n-1].c),w-AX/2+1,yl)}
+function drops(){var a=get(ti).cs,mdd=0,pk=0,tk=0;
+ a.forEach(function(d,k){if(d.h>a[pk].h)pk=k;var dd=d.l/a[pk].h-1;if(dd<mdd){mdd=dd;tk=k}});
+ DR=a.map(function(d,k){return{k:k,r:d.c/d.o-1}}).filter(function(z){return z.r<0}).sort(function(p,q){return p.r-q.r}).slice(0,3);
+ var rows=[{k:tk,r:mdd,t:T('Макс. просадка от пика')}].concat(DR.map(function(z,i){return{k:z.k,r:z.r,t:T('Свеча')+' '+(i+1)}}));
+ var h=rows.map(function(z){return'<button data-k='+z.k+'><span>'+z.t+'<br><b>'+fmtD(a[z.k].t)+'</b></span><b class=dn>'+(z.r*100).toFixed(2)+'%</b></button>'}).join('');
+ if(h!==lastDr){$('#dr').innerHTML=h;lastDr=h}}
+function side(){var p=A.p,d1=get(6).cs,hi=0,lo=1e99,vo=0,s=get(ti).cs,n=s.length,lr=rsi(s)[n-1],q=[],m=0,mn=1e99,mx=0;
+ d1.forEach(function(d){hi=Math.max(hi,d.h);lo=Math.min(lo,d.l);vo+=d.v});
+ $('#bT').innerHTML=icon(A)+' '+T(A.n)+' · '+A.k;
+ $('#bP').textContent=fmt(p);$('#bC').innerHTML='<span class="'+(A.c>=0?'up':'dn')+'">'+pct(A.c)+' '+T('за 24ч')+'</span>';
+ $('#bH').textContent=fmt(hi);$('#bL').textContent=fmt(lo);$('#bV').textContent=A.r?'—':Math.round(vo*40).toLocaleString(LOC[L])+' '+A.k;
+ $('#bM').textContent=A.m?big(A.m*p/A.p0*rate()).replace('$',SY[cur].trim()):'—';
+ s.forEach(function(d){q.push(Math.log(d.c/d.o));mn=Math.min(mn,d.l);mx=Math.max(mx,d.h)});
+ m=q.reduce(function(a,b){return a+b},0)/n;var sd=Math.sqrt(q.reduce(function(a,b){return a+(b-m)*(b-m)},0)/n)*100,ch=s[n-1].c/s[0].o-1;
+ $('#aS').textContent=fmt(mn);$('#aR').textContent=fmt(mx);$('#aC').innerHTML='<span class="'+(ch>=0?'up':'dn')+'">'+pct(ch*100)+'</span>';$('#aV').textContent=sd.toFixed(2)+'%';
+ $('#aI').textContent=lr==null?'—':lr.toFixed(1)+' · '+T(lr>70?'Перекуплен':lr<30?'Перепродан':'Нейтрально');$('#aB').style.width=(lr||0)+'%'}
+function live(){if(A.r){A.r*=1+(rnd()-.5)*.0004+(A.r0-A.r)/A.r0*.01;A.p=1/A.r}else{A.p*=1+(rnd()-.5)*A.v*.035+(A.p0-A.p)/A.p0*.003}
+ var p=A.p,now=Date.now();
+ S.forEach(function(s){var a=s.cs,L2=a[a.length-1];if(now>=L2.t+s.d){a.push({t:L2.t+s.d,o:L2.c,c:p,h:Math.max(L2.c,p),l:Math.min(L2.c,p),v:rnd()*3});a.shift()}else{L2.c=p;L2.h=Math.max(L2.h,p);L2.l=Math.min(L2.l,p);L2.v+=rnd()*.8}});
+ drops();side();draw()}
+function setAsset(k){A=find(k);S=[];hov=-1;sel=-1;lastDr='';[].forEach.call(document.querySelectorAll('#chC .chip,#chF .chip'),function(c){c.classList.toggle('on',c.dataset.k===k)});drops();side();draw()}
+function chips(){[['#chC',coins],['#chF',fiats]].forEach(function(g){var c=$(g[0]);c.innerHTML='';g[1].forEach(function(x){var b=document.createElement('button');b.className='chip'+(x===A?' on':'');b.dataset.k=x.k;b.title=T(x.n);b.innerHTML=icon(x)+'<span>'+x.k+'</span>';b.onclick=function(){setAsset(x.k)};c.appendChild(b)})})}
+CUR.forEach(function(k){var b=document.createElement('button');b.innerHTML=flag(k)+'<span>'+k+'</span>';if(k===cur)b.className='on';b.onclick=function(){cur=k;[].forEach.call($('#curs').children,function(z){z.classList.toggle('on',z===b)});side();drops();draw()};$('#curs').appendChild(b)});
+TF.forEach(function(t,i){var b=document.createElement('button');b.textContent=T(t[0]);if(i===ti)b.className='on';b.onclick=function(){ti=i;hov=-1;sel=-1;[].forEach.call($('#tf').children,function(z){z.classList.toggle('on',z===b)});lastDr='';drops();side();draw()};$('#tf').appendChild(b)});
+document.querySelectorAll('#vt .tab').forEach(function(b){b.onclick=function(){view=b.dataset.v;document.querySelectorAll('#vt .tab').forEach(function(z){z.classList.toggle('on',z===b)});draw()}});
+cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(),n=get(ti).cs.length,cw=(r.width-72)/n;hov=Math.max(0,Math.min(n-1,Math.floor((e.clientX-r.left)/cw)));draw()});
+cv.addEventListener('pointerleave',function(){hov=-1;draw()});
+$('#dr').addEventListener('click',function(e){var b=e.target.closest('button');if(b){sel=+b.dataset.k;draw()}});
+openAsset=function(k){setAsset(k);window.scrollTo({top:starts()[2],behavior:reduce?'auto':'smooth'})};
+HK.push(function(){[].forEach.call($('#tf').children,function(b,i){b.textContent=T(TF[i][0])});chips();lastDr='';drops();side();draw()});
+window.addEventListener('resize',draw);setInterval(live,700);chips();drops();side();draw();
+/* новости */
+var NW=[['Bitcoin','Bitcoin удерживает недельный максимум','Покупатели не дают цене вернуться ниже недавней поддержки, объёмы торгов выше среднего.','Аналитики отмечают, что рост идёт вместе с расширением объёма. Обычно это говорит о живом интересе, а не о случайном всплеске.',9],
+['Рынок','Объёмы на крупных биржах выросли за сутки','Активность заметна во всех топ-10 монетах, волатильность остаётся умеренной.','В такие дни спреды на мелких парах шире, поэтому лимитные ордера выгоднее рыночных.',34],
+['Регуляция','Регуляторы обсуждают единые правила для криптобирж','Обсуждение касается прозрачности отчётности и хранения средств клиентов.','Окончательных решений пока нет, участники рынка ждут итогов консультаций.',75],
+['Технологии','Сеть Bitcoin обработала рекордное число транзакций за день','Комиссии остались низкими, подтверждения проходили без задержек.','Рост связывают с расширением использования сетей второго уровня.',140],
+['Рынок','Ethereum и Solana двигаются вместе с рынком','Корреляция альткоинов с Bitcoin остаётся высокой.','Это значит, что отдельные истории пока слабее общего тренда.',260],
+['Bitcoin','Долгосрочные держатели не продают на росте','Доля монет, не двигавшихся больше года, остаётся высокой.','Такое поведение снижает давление продавцов на ключевых уровнях.',420]].map(function(z){return{g:z[0],t:z[1],s:z[2],m:z[3],ts:Date.now()-z[4]*6e4}});
+var EX=[['Bitcoin','Bitcoin пробил локальное сопротивление','Цена закрепилась выше уровня, который сдерживал рост несколько часов.','Следующий ориентир трейдеры видят у ближайшего максимума недели.'],['Рынок','Рынок реагирует на новые данные по инфляции','Колебания усилились сразу после публикации, затем вернулись к норме.','Краткосрочные скачки такого типа обычно быстро сглаживаются.'],['Регуляция','Вышли разъяснения по отчётности для держателей криптоактивов','Документ уточняет порядок учёта и сроки подачи данных.','Подробности стоит проверять в официальных источниках вашей страны.']],ei=0,nf='',NTR={};
+var TRN=[["Bitcoin holds its weekly high", "Buyers keep the price from falling back below the recent support, and trading volume is above average.", "Analysts note the rise comes with expanding volume, which usually signals genuine interest rather than a random spike.", "Bitcoin mantiene su máximo semanal", "Los compradores evitan que el precio vuelva por debajo del soporte reciente y el volumen supera la media.", "Los analistas señalan que la subida llega con más volumen, lo que suele indicar interés real y no un pico aleatorio."], ["Volumes on major exchanges rose over the day", "Activity is visible across all top-10 coins, while volatility stays moderate.", "On such days spreads on small pairs widen, so limit orders are better than market orders.", "El volumen en las grandes bolsas subió en el día", "La actividad se nota en las 10 principales monedas y la volatilidad sigue moderada.", "En estos días los diferenciales en pares pequeños se amplían, por eso conviene usar órdenes limitadas."], ["Regulators discuss unified rules for crypto exchanges", "The discussion covers reporting transparency and the custody of client funds.", "No final decisions yet; market participants are waiting for the results of consultations.", "Los reguladores debaten normas comunes para las bolsas cripto", "El debate trata la transparencia de la información y la custodia de los fondos de los clientes.", "Aún no hay decisiones finales; el mercado espera los resultados de las consultas."], ["Bitcoin network processed a record number of daily transactions", "Fees stayed low and confirmations came without delays.", "The growth is linked to wider use of second-layer networks.", "La red de Bitcoin procesó un récord de transacciones diarias", "Las comisiones siguieron bajas y las confirmaciones llegaron sin retrasos.", "El aumento se relaciona con el mayor uso de redes de segunda capa."], ["Ethereum and Solana move together with the market", "Altcoin correlation with Bitcoin remains high.", "This means individual stories are still weaker than the overall trend.", "Ethereum y Solana se mueven junto al mercado", "La correlación de las altcoins con Bitcoin sigue alta.", "Esto significa que las historias individuales aún pesan menos que la tendencia general."], ["Long-term holders are not selling into the rally", "The share of coins unmoved for over a year remains high.", "Such behavior reduces selling pressure at key levels.", "Los tenedores a largo plazo no venden durante la subida", "La proporción de monedas inmóviles por más de un año sigue alta.", "Este comportamiento reduce la presión vendedora en niveles clave."], ["Bitcoin breaks local resistance", "The price settled above a level that had capped the rise for several hours.", "Traders see the next target near the nearest weekly high.", "Bitcoin rompe una resistencia local", "El precio se consolidó sobre un nivel que frenó la subida durante varias horas.", "Los operadores ven el siguiente objetivo cerca del máximo semanal más cercano."], ["Market reacts to new inflation data", "Swings intensified right after the release, then returned to normal.", "Short-term jumps like this usually smooth out quickly.", "El mercado reacciona a los nuevos datos de inflación", "Las oscilaciones aumentaron justo tras la publicación y luego volvieron a la normalidad.", "Los saltos a corto plazo como este suelen suavizarse rápido."], ["New clarifications on reporting for crypto asset holders", "The document clarifies accounting rules and filing deadlines.", "Check details in the official sources of your country.", "Nuevas aclaraciones sobre la declaración para tenedores de criptoactivos", "El documento precisa las normas contables y los plazos de presentación.", "Conviene revisar los detalles en las fuentes oficiales de tu país."]];
+NW.forEach(function(z,i){NTR[z.t]={en:TRN[i].slice(0,3),es:TRN[i].slice(3)}});EX.forEach(function(z,j){NTR[z[1]]={en:TRN[6+j].slice(0,3),es:TRN[6+j].slice(3)}});
+function rel(ts){var m=Math.floor((Date.now()-ts)/6e4),h=Math.floor(m/60);if(m<1)return T('только что');var v=m<60?m+' '+T('мин'):h+' '+T('ч');return L==='ru'?v+' назад':L==='en'?v+' ago':'hace '+v}
+function nrender(fl){var l=NW.filter(function(z){return!nf||z.g===nf});$('#ng').innerHTML=l.map(function(z,i){var r=NTR[z.t],q=r&&L!=='ru'?r[L]:[z.t,z.s,z.m];return'<article class="nc glass'+(i===0?' f':'')+(fl&&i===0?' nw':'')+'" tabindex=0><div class=nt><span>'+T(z.g)+'</span><span>'+rel(z.ts)+'</span></div><h3>'+q[0]+'</h3><p>'+q[1]+'</p><p class=mo>'+q[2]+'</p></article>'}).join('')}
+HK.push(function(){nrender()});
+$('#ng').addEventListener('click',function(e){var c=e.target.closest('.nc');if(c)c.classList.toggle('open')});
+document.querySelectorAll('#nt .tab').forEach(function(b){b.onclick=function(){nf=b.dataset.n;document.querySelectorAll('#nt .tab').forEach(function(z){z.classList.toggle('on',z===b)});nrender()}});
+nrender();setInterval(function(){nrender()},30000);setInterval(function(){if(ei<EX.length){var z=EX[ei++];NW.unshift({g:z[0],t:z[1],s:z[2],m:z[3],ts:Date.now()});nrender(true)}},25000);
+})();
+(function(){
+var TI=[4,6,7,8,9],SGm=[.0009,.003,.006,.012,.045],LO=[.4,1.2,2.5,5,15],TL=['1ч','1д','1н','1мес','1г'],N=60,pi=1;
+var ALL=coins.concat(fiats),sel=['BTC','ETH','EUR'],vk='BTC',COL=['#00e5d4','#b784ff','#ff7a8a'],cache={},hv=-1,hf='all';
+var USDO={k:'USD',n:'Доллар США',c:0,r:1,p:1},FC=[USDO].concat(fiats),FM={};FC.forEach(function(o){FM[o.k]=o});
+function mk(q){return function(){q|=0;q=q+0x6D2B79F5|0;var t=Math.imul(q^q>>>15,1|q);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gs(r){return Math.sqrt(-2*Math.log(r()||1e-9))*Math.cos(6.2832*r())}
+function hs(t){var h=0;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return h}
+function X(k){return ALL.filter(function(z){return z.k===k})[0]}
+function usd(v){return'$'+v.toLocaleString(LOC[L],{maximumSignificantDigits:6})}
+function ser(x){var key=x.k+pi,c=cache[key];if(c)return c;var sg=SGm[pi]*Math.max(.05,(x.v||.02)/.02),r=mk(TI[pi]*977+13+hs(x.k)),W=[0],m=[];
+ for(var k=1;k<N;k++)W.push(W[k-1]+gs(r)*sg);var lS=-sg*Math.sqrt(N)*.9;
+ W.forEach(function(w,k){var f=k/(N-1);m.push(Math.exp(lS*(1-f)+w-f*W[N-1]))});return(cache[key]={m:m,a:x.p})}
+function perf(x){var s=ser(x),m0=s.m[0];return s.m.map(function(v,k){return((k===N-1?x.p/s.a:v)/m0-1)*100})}
+function price(x){var s=ser(x);return s.m.map(function(v,k){return k===N-1?x.p:s.a*v})}
+function sg2(v){return(v>=0?'+':'')+v.toFixed(2)+'%'}
+function drawCmp(){var cv=$('#cmp'),q=prep(cv),x=q.x,w=q.w,h=q.h,AX=54,n=N,mn=0,mx=0;
+ var L2=sel.map(function(k){var a=perf(X(k));a.forEach(function(v){mn=Math.min(mn,v);mx=Math.max(mx,v)});return a});
+ var pd=(mx-mn)*.1||1;mn-=pd;mx+=pd;function Y(v){return 10+(1-(v-mn)/(mx-mn))*(h-20)}function XX(k){return k/(n-1)*(w-AX)}
+ x.font='11px system-ui,sans-serif';x.textBaseline='middle';
+ for(var g=0;g<5;g++){var v=mn+(mx-mn)*g/4,y=Y(v);x.strokeStyle='rgba(34,211,238,.14)';x.beginPath();x.moveTo(0,y);x.lineTo(w-AX,y);x.stroke();x.fillStyle='rgba(255,255,255,.7)';x.textAlign='left';x.fillText((v>=0?'+':'')+v.toFixed(1)+'%',w-AX+6,y)}
+ x.setLineDash([5,4]);x.strokeStyle='rgba(92,246,235,.7)';x.beginPath();x.moveTo(0,Y(0));x.lineTo(w-AX,Y(0));x.stroke();x.setLineDash([]);
+ L2.forEach(function(a,i){x.save();x.shadowColor=COL[i];x.shadowBlur=14;x.strokeStyle=COL[i];x.lineWidth=2.6;x.lineJoin='round';x.beginPath();a.forEach(function(v,k){k?x.lineTo(XX(k),Y(v)):x.moveTo(XX(k),Y(v))});x.stroke();x.restore();x.fillStyle=COL[i];x.beginPath();x.arc(XX(n-1),Y(a[n-1]),4,0,7);x.fill()});
+ if(hv>=0){x.strokeStyle='rgba(255,255,255,.4)';x.beginPath();x.moveTo(XX(hv),0);x.lineTo(XX(hv),h);x.stroke()}
+ $('#cleg').innerHTML=sel.map(function(k,i){var o=X(k),v=L2[i][hv>=0?hv:n-1];return'<span class=lg><i style="background:'+COL[i]+'"></i>'+icon(o)+' '+T(o.n)+' <b class='+(v>=0?'up':'dn')+'>'+sg2(v)+'</b></span>'}).join('')}
+function periodB(){var c=$('#lper');c.innerHTML='';TL.forEach(function(t,i){var b=document.createElement('button');b.textContent=T(t);if(i===pi)b.className='on';b.onclick=function(){pi=i;hv=-1;[].forEach.call(c.children,function(z){z.classList.toggle('on',z===b)});volB();drawCmp()};c.appendChild(b)})}
+function chip(o,on,fn){var b=document.createElement('button');b.className='chip'+(on?' on':'');b.title=T(o.n);b.innerHTML=icon(o)+'<span>'+o.k+'</span>';b.onclick=fn;return b}
+function chipsB(){var c=$('#cch');c.innerHTML='';ALL.forEach(function(o){c.appendChild(chip(o,sel.indexOf(o.k)>-1,function(){var i=sel.indexOf(o.k);if(i>-1){if(sel.length>2)sel.splice(i,1)}else{sel.push(o.k);if(sel.length>3)sel.shift()}if(sel.indexOf(vk)<0)vk=sel[0];chipsB();vchips();volB();drawCmp()}))})}
+function vchips(){var c=$('#vch');c.innerHTML='';sel.forEach(function(k){c.appendChild(chip(X(k),k===vk,function(){vk=k;vchips();volB()}))})}
+function heatB(){var h=$('#heat');h.innerHTML='';ALL.filter(function(o){return hf==='all'||(hf==='c')===!o.r}).forEach(function(o){var d=document.createElement('div');d.className='tile';d.dataset.k=o.k;d.innerHTML=icon(o)+'<b>'+o.k+'</b><span class=tc></span><small>'+T(o.n)+'</small>';h.appendChild(d)});heatU()}
+function heatU(){var vals=[].map.call($('#heat').children,function(d){var o=X(d.dataset.k);return{d:d,o:o,m:Math.min(1,Math.abs(o.c)/(o.r?.5:4))}});
+ var top=vals.slice().sort(function(a,b){return b.m-a.m}).slice(0,3);
+ vals.forEach(function(z){var up=z.o.c>=0,col=up?(z.m>.55?'16,185,129':'0,229,212'):'255,107,107',d=z.d;
+  d.style.background='radial-gradient(circle at 50% 110%,rgba('+col+','+(.12+.5*z.m)+'),rgba(2,8,10,.92) 72%)';d.style.boxShadow='0 0 '+(10+40*z.m)+'px rgba('+col+','+(.1+.4*z.m)+')';d.style.borderColor='rgba('+col+','+(.35+.5*z.m)+')';
+  d.style.setProperty('--pd',(3.6-2.6*z.m)+'s');d.classList.toggle('big',top.indexOf(z)>-1);var t=d.querySelector('.tc');t.textContent=sg2(z.o.c);t.className='tc '+(up?'up':'dn')})}
+function volB(){var lab={hi:'Максимум',r1:'Сопротивление R1',pv:'Опорная точка',now:'Сейчас',s1:'Поддержка S1',lo:'Минимум'};
+ $('#vol').innerHTML='<div class=vg><span>'+T('Уровень волатильности')+'</span><b id=vL></b><div class=gg><i id=vM></i></div></div><div class=g3><div><span>'+T('Минимум')+'</span><b id=vLo></b></div><div><span>'+T('Максимум')+'</span><b id=vHi></b></div><div><span>'+T('Средний ход')+'</span><b id=vAv></b></div></div><div class=lad>'+Object.keys(lab).map(function(k){return'<div class="li '+k+'" id=li_'+k+'><span>'+T(lab[k])+'</span><b></b></div>'}).join('')+'</div>';volU()}
+function volU(){var o=X(vk),p=price(o),hi=Math.max.apply(0,p),lo=Math.min.apply(0,p),now=o.p,sum=0;
+ for(var k=1;k<p.length;k++)sum+=Math.abs(p[k]/p[k-1]-1);
+ var av=sum/(p.length-1)*100,rg=(hi-lo)/lo*100,pv=(hi+lo+now)/3,r1=2*pv-lo,s1=2*pv-hi,lv=LO[pi];
+ $('#vL').textContent=T(rg<lv?'Низкая':rg<lv*3?'Умеренная':'Высокая')+' · '+rg.toFixed(2)+'%';$('#vM').style.width=(100-Math.min(100,rg/(lv*6)*100))+'%';
+ $('#vLo').textContent=usd(lo);$('#vHi').textContent=usd(hi);$('#vAv').textContent=av.toFixed(3)+'%';
+ var it=[['hi',hi],['r1',r1],['pv',pv],['now',now],['s1',s1],['lo',lo]],mn=Math.min(lo,s1),mx=Math.max(hi,r1);
+ var pos=it.map(function(z){return{k:z[0],v:z[1],y:(z[1]-mn)/(mx-mn||1)*88+6}}).sort(function(a,b){return b.y-a.y});
+ for(var i=1;i<pos.length;i++)if(pos[i-1].y-pos[i].y<9)pos[i].y=pos[i-1].y-9;
+ var sh=pos[pos.length-1].y;if(sh<3)pos.forEach(function(z){z.y+=3-sh});
+ pos.forEach(function(z){var e=$('#li_'+z.k);e.style.bottom=Math.max(0,Math.min(100,z.y))+'%';e.querySelector('b').textContent=usd(z.v)})}
+function mxB(){var h='<table><tr><th></th>'+FC.map(function(o){return'<th>'+flag(o.k)+o.k+'</th>'}).join('')+'</tr>';
+ FC.forEach(function(a){h+='<tr><th>'+flag(a.k)+a.k+'</th>'+FC.map(function(b){return'<td data-a='+a.k+' data-b='+b.k+'></td>'}).join('')+'</tr>'});$('#mx').innerHTML=h+'</table>';mxU()}
+function mxU(){[].forEach.call(document.querySelectorAll('#mx td'),function(td){var a=td.dataset.a,b=td.dataset.b;if(a===b){td.textContent='—';td.style.background='transparent';return}
+ var v=((1+FM[a].c/100)/(1+FM[b].c/100)-1)*100,m=Math.min(1,Math.abs(v)/.6),col=v>=0?'0,229,212':'255,107,107';td.style.background='rgba('+col+','+(.08+.5*m)+')';td.textContent=sg2(v)})}
+function radar(){var cv=$('#rad'),q=prep(cv),x=q.x,w=q.w,h=q.h,cx=w/2,cy=h/2,R=Math.min(w,h)/2-34,n=FC.length,mv=.05;FC.forEach(function(o){mv=Math.max(mv,Math.abs(o.c))});
+ function P(i,v,e){var a=Math.PI*2*i/n-Math.PI/2,r=e||R*(.5+.45*v/mv);return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+ x.lineWidth=1;x.strokeStyle='rgba(34,211,238,.18)';[.25,.75,1].forEach(function(f){x.beginPath();x.arc(cx,cy,R*f,0,7);x.stroke()});
+ x.setLineDash([4,4]);x.strokeStyle='rgba(92,246,235,.7)';x.beginPath();x.arc(cx,cy,R*.5,0,7);x.stroke();x.setLineDash([]);
+ x.font='11px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';
+ FC.forEach(function(o,i){var e=P(i,0,R),l=P(i,0,R+16);x.strokeStyle='rgba(34,211,238,.18)';x.beginPath();x.moveTo(cx,cy);x.lineTo(e[0],e[1]);x.stroke();x.fillStyle='rgba(255,255,255,.85)';x.fillText(o.k,l[0],l[1])});
+ x.beginPath();FC.forEach(function(o,i){var p=P(i,o.c);i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])});x.closePath();
+ x.save();x.shadowColor='#00e5d4';x.shadowBlur=16;x.fillStyle='rgba(0,229,212,.18)';x.fill();x.strokeStyle='#00e5d4';x.lineWidth=2;x.stroke();x.restore();
+ FC.forEach(function(o,i){var p=P(i,o.c);x.fillStyle=o.c>=0?'#5cf6eb':'#ff7a8a';x.beginPath();x.arc(p[0],p[1],4,0,7);x.fill()})}
+$('#cmp').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();hv=Math.max(0,Math.min(N-1,Math.round((e.clientX-r.left)/(r.width-54)*(N-1))));drawCmp()});
+$('#cmp').addEventListener('pointerleave',function(){hv=-1;drawCmp()});
+document.querySelectorAll('#hft .tab').forEach(function(b){b.onclick=function(){hf=b.dataset.f;document.querySelectorAll('#hft .tab').forEach(function(z){z.classList.toggle('on',z===b)});heatB()}});
+HK.push(function(){periodB();chipsB();vchips();heatB();mxB();volB();radar();drawCmp()});
+window.addEventListener('resize',function(){radar();drawCmp()});
+setInterval(function(){heatU();mxU();radar();volU();drawCmp()},1500);
+})();
+stick();onScroll();
+HK.push(function(){render();conv();if(open)modal(false)});
+document.querySelectorAll('#lang button').forEach(function(b){b.addEventListener('click',function(){L=b.dataset.l;try{localStorage.setItem('cw-lang',L)}catch(e){}applyLang();HK.forEach(function(f){f()})})});
+render();conv();setInterval(tick,1500);applyLang();HK.forEach(function(f){f()});
+})();
+</script>
+<script>
+/* лампочка: свечение с мягким хвостом за курсором */
+(function(){
+var el=document.getElementById('bulb');if(!el)return;
+function mq(q){return window.matchMedia(q).matches}
+if(mq('(hover: none) and (pointer: coarse)')||mq('(prefers-reduced-motion: reduce)')){el.remove();return}
+var P=el.querySelector('.bp'),Tl=el.querySelector('.bt'),tx=0,ty=0,x=0,y=0,tt=0,t=0,run=false,last=0,seen=false,dirty=false,mx=0,my=0;
+function kick(){if(!run){run=true;last=performance.now();requestAnimationFrame(loop)}}
+function loop(now){
+ var dt=Math.min(now-last,50),k=1-Math.pow(1-.14,dt/16.67),kc=1-Math.pow(1-.08,dt/16.67);last=now;
+ if(dirty){dirty=false;var e=document.elementFromPoint(mx,my);tt=e&&e.closest&&e.closest('.teal')?1:0}
+ x+=(tx-x)*k;y+=(ty-y)*k;t+=(tt-t)*kc;
+ el.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)';
+ P.style.opacity=(1-t).toFixed(3);Tl.style.opacity=t.toFixed(3);
+ if(!dirty&&Math.abs(tx-x)<.1&&Math.abs(ty-y)<.1&&Math.abs(tt-t)<.002){run=false;return}
+ requestAnimationFrame(loop)}
+window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;mx=tx=e.clientX;my=ty=e.clientY;
+ if(!seen){seen=true;x=tx;y=ty;el.classList.add('on')}dirty=true;kick()},{passive:true});
+window.addEventListener('scroll',function(){if(seen){dirty=true;kick()}},{passive:true});
+document.addEventListener('mouseout',function(e){if(!e.relatedTarget){el.classList.remove('on');seen=false}});
+})();
+</script>
+</body>
+</html>
